@@ -1,0 +1,6 @@
+{
+  // Este nome precisa ser IGUAL ao nome do projeto criado na Cloudflare.
+  "name": "mstats-site-cloudflare",
+  // Permite publicar versões de teste (ramo sandbox).
+  "previews": {}
+}

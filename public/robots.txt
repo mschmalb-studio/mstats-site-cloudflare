@@ -1,0 +1,4 @@
+# Os buscadores podem ler o site. Enquanto SITE_PUBLISHED estiver em "false"
+# (src/config/site.ts), a própria página pede para não aparecer nas buscas.
+User-agent: *
+Allow: /

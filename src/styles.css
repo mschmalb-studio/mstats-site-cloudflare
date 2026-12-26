@@ -1,0 +1,56 @@
+/*
+ * VISUAL DO SITE
+ * O Tailwind entra só como base (zera os estilos padrão do navegador).
+ * As cores e fontes abaixo são reservas: valem até o Sanity enviar as suas.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+
+@theme {
+  --color-primary: #111111; /* textos */
+  --color-secondary: #f9f9f8; /* fundo */
+  --color-accent: #666666; /* detalhes */
+  --font-heading: system-ui, sans-serif;
+  --font-subheading: system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-secondary);
+    color: var(--color-primary);
+    font-family: var(--font-body);
+  }
+}
+
+/* ---- Página provisória (será trocada pelo visual definitivo) ---- */
+.page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  border-top: 12px solid var(--color-accent);
+}
+
+.page-title {
+  font-family: var(--font-heading);
+  font-size: clamp(40px, 10vw, 112px);
+  font-weight: 800;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.page-title span {
+  display: block;
+}
+
+.page-subtitle {
+  font-family: var(--font-subheading);
+  font-size: clamp(18px, 3vw, 28px);
+}
+
+.page a {
+  text-decoration: underline;
+}

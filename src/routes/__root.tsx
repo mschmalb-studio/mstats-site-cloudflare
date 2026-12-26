@@ -1,0 +1,84 @@
+// ESTRUTURA GERAL: o que vale para todas as páginas (cores, fontes, ícone, idioma).
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { HeadContent, Outlet, Scripts, createRootRouteWithContext } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+import { SITE_PUBLISHED, UMAMI_DOMAINS, UMAMI_WEBSITE_ID } from "@/config/site";
+import { brandQueryOptions } from "@/hooks/useBrand";
+import { brandCssText, googleFontsUrl, resolveBrand } from "@/lib/brand";
+import appCss from "../styles.css?url";
+
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // O servidor busca as cores e fontes antes de enviar a página, para não "piscar".
+  loader: ({ context }) => context.queryClient.ensureQueryData(brandQueryOptions),
+  head: ({ loaderData }) => {
+    const brand = resolveBrand(loaderData?.data ?? null);
+    const fontUrl = googleFontsUrl([brand.fontHeading, brand.fontSubheading, brand.fontBody]);
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: "theme-color", content: brand.colorSecondary },
+        // Pede aos buscadores para não mostrarem o site durante a construção.
+        ...(SITE_PUBLISHED ? [] : [{ name: "robots", content: "noindex, nofollow" }]),
+      ],
+      links: [
+        { rel: "stylesheet", href: appCss },
+        ...(fontUrl ? [{ rel: "stylesheet", href: fontUrl }] : []),
+        { rel: "icon", href: brand.favicon ?? "/favicon.svg" },
+      ],
+      styles: [{ children: brandCssText(brand) }],
+      scripts: UMAMI_WEBSITE_ID
+        ? [
+            {
+              src: "https://cloud.umami.is/script.js",
+              defer: true,
+              "data-website-id": UMAMI_WEBSITE_ID,
+              "data-domains": UMAMI_DOMAINS,
+            } as Record<string, string | boolean>,
+          ]
+        : [],
+    };
+  },
+  shellComponent: RootShell,
+  component: RootComponent,
+  notFoundComponent: () => (
+    <StatusPage title="Página não encontrada" text="Este endereço não existe ou mudou de lugar." />
+  ),
+  errorComponent: () => (
+    <StatusPage title="Não foi possível carregar a página" text="Tente de novo em instantes." />
+  ),
+});
+
+function RootShell({ children }: { children: ReactNode }) {
+  return (
+    <html lang="pt-BR">
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        {children}
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+function RootComponent() {
+  const { queryClient } = Route.useRouteContext();
+  return (
+    <QueryClientProvider client={queryClient}>
+      {/* O <Outlet /> é o lugar onde cada página aparece. */}
+      <Outlet />
+    </QueryClientProvider>
+  );
+}
+
+function StatusPage({ title, text }: { title: string; text: string }) {
+  return (
+    <main className="page">
+      <h1 className="page-title">{title}</h1>
+      <p className="page-subtitle">{text}</p>
+      <a href="/">Voltar ao início</a>
+    </main>
+  );
+}
