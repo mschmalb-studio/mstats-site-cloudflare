@@ -35,3 +35,4 @@ bun run dev      # abre o site no computador
 bun run test     # roda os testes automáticos
 bun run build    # gera a versão final (a Cloudflare faz isso sozinha)
 ```
+
