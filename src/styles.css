@@ -112,6 +112,7 @@
 
 /* Seção que continua a anterior: uma linha no lugar do respiro de cima. */
 .section-joined {
+  scroll-margin-top: 32px;
   padding-top: 0;
 }
 
@@ -522,6 +523,17 @@ html:has(.menu[open]) {
   line-height: 1.4;
 }
 
+/* O nome de baixo só aparece com a folha levantada; senão vira um borrão atrás dela. */
+.album > .album-label {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.album.is-lifted > .album-label,
+.album:focus-visible > .album-label {
+  opacity: 1;
+}
+
 /* A folha sobe e o nome dentro dela desce na mesma medida, então ele parece parado. */
 .album-sheet,
 .album-sheet .album-label {
@@ -557,6 +569,10 @@ html:has(.menu[open]) {
 }
 
 @media (hover: hover) {
+  .album:hover > .album-label {
+    opacity: 1;
+  }
+
   .album:hover .album-sheet {
     transform: translateY(-101%);
   }
