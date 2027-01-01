@@ -20,7 +20,7 @@
 :root {
   --hero-margin: 0px; /* margem em volta da abertura: 0px = de ponta a ponta */
   --hero-shade: 86%; /* escuro atrás do nome: menos = vídeo mais claro */
-  --hero-grain: 0.14; /* granulado do vídeo: 0 = sem granulado */
+  --hero-grain: 0.2; /* granulado do vídeo: 0 = sem granulado */
   --header-height: 72px;
   --side: 56px; /* respiro nas laterais do site */
 }
@@ -212,6 +212,11 @@ html:has(.menu[open]) {
   color: var(--color-secondary);
 }
 
+/* "isolate" mantém o granulado e o escuro atrás do nome e dos botões. */
+.hero-media {
+  isolation: isolate;
+}
+
 .hero-media,
 .hero-media::after,
 .hero-media video,
@@ -225,7 +230,7 @@ html:has(.menu[open]) {
 .hero-media video,
 .hero-media img {
   object-fit: cover;
-  filter: grayscale(1);
+  filter: grayscale(1) contrast(1.1);
 }
 
 /* O vídeo só aparece quando já está tocando, para não piscar. */
@@ -245,7 +250,7 @@ html:has(.menu[open]) {
   z-index: 1;
   inset: 0;
   opacity: var(--hero-grain);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96 0 0 0 0 .95 0 0 0 0 .91 0 0 0 -3 2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96 0 0 0 0 .95 0 0 0 0 .91 0 0 0 -8 3.8'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 .hero-media::after {
