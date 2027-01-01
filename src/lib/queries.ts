@@ -60,15 +60,15 @@ export const ALBUMS_QUERY = `*[_type == "album" && !defined(parentAlbum) && defi
   "slug": slug.current,
   "works": count(*[${IN_ALBUM}]),
   "cover": coverImage{ asset, crop, hotspot, alt },
-  "firstPhoto": *[${IN_ALBUM}] | order(_createdAt asc)[0].mainImage{ asset, crop, hotspot, alt }
+  "firstPhoto": *[${IN_ALBUM}] | order(_createdAt desc)[0].mainImage{ asset, crop, hotspot, alt }
 }`;
 
-// Um álbum com os seus trabalhos, na ordem em que foram criados no painel.
+// Um álbum com os seus trabalhos, do mais novo para o mais antigo.
 export const ALBUM_QUERY = `*[_type == "album" && slug.current == $slug][0]{
   "name": coalesce(subtitle, title),
   "slug": slug.current,
   "text": pt::text(body),
-  "works": *[${IN_ALBUM}] | order(_createdAt asc){
+  "works": *[${IN_ALBUM}] | order(_createdAt desc){
     _id,
     title,
     "photo": mainImage{ asset, crop, hotspot, alt }

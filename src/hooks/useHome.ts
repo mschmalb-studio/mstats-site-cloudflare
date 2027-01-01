@@ -37,13 +37,17 @@ export function useHome() {
   return useSuspenseQuery(homeQueryOptions).data;
 }
 
-// Linhas da abertura: cada palavra do nome (linha 1 do painel) ocupa uma linha;
-// os outros campos ficam inteiros.
+// Nome, embaixo: cada palavra do "Título - Linha 1" ocupa uma linha;
+// o "Título - Linha 2" (localização) fica inteiro.
 export function heroLines(home: HomeSettings) {
-  return [
-    ...(home.titleLine1?.trim().split(/\s+/) ?? []),
-    home.titleLine2?.trim(),
-    home.subtitleLine1?.trim(),
-    home.subtitleLine2?.trim(),
-  ].filter((line): line is string => !!line);
+  return filled([...(home.titleLine1?.trim().split(/\s+/) ?? []), home.titleLine2]);
+}
+
+// Mensagem no meio da abertura: as duas linhas do "Subtítulo". Vazias, não aparece nada.
+export function heroMessage(home: HomeSettings) {
+  return filled([home.subtitleLine1, home.subtitleLine2]);
+}
+
+function filled(lines: (string | null | undefined)[]) {
+  return lines.map((line) => line?.trim()).filter((line): line is string => !!line);
 }

@@ -1,16 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { heroLines, type HomeSettings } from "@/hooks/useHome";
+import { heroLines, heroMessage, type HomeSettings } from "@/hooks/useHome";
 import { menuItems, storeLink, whatsappUrl } from "@/lib/links";
 
 describe("abertura", () => {
-  it("separa o nome em linhas e ignora campos vazios", () => {
-    const home = {
-      titleLine1: "MARCELO SCHMALB ",
-      titleLine2: "TATTOOS",
-      subtitleLine1: "SÃO PAULO, SP - BRASIL",
-      subtitleLine2: null,
-    } as HomeSettings;
+  const home = {
+    titleLine1: "MARCELO SCHMALB TATTOOS ",
+    titleLine2: "SÃO PAULO, SP - BRASIL",
+    subtitleLine1: "IN LYNWOOD - WA",
+    subtitleLine2: null,
+  } as HomeSettings;
+
+  it("separa o nome em linhas e mantém a localização inteira", () => {
     expect(heroLines(home)).toEqual(["MARCELO", "SCHMALB", "TATTOOS", "SÃO PAULO, SP - BRASIL"]);
+  });
+
+  it("mostra a mensagem só com as linhas preenchidas", () => {
+    expect(heroMessage(home)).toEqual(["IN LYNWOOD - WA"]);
+    expect(heroMessage({ ...home, subtitleLine1: " " })).toEqual([]);
   });
 });
 

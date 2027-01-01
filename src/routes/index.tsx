@@ -10,17 +10,17 @@ import { heroLines, homeQueryOptions, useHome } from "@/hooks/useHome";
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
-    const [home] = await Promise.all([
+    const [home, about] = await Promise.all([
       context.queryClient.ensureQueryData(homeQueryOptions),
       context.queryClient.ensureQueryData(aboutQueryOptions),
       context.queryClient.ensureQueryData(albumsQueryOptions),
     ]);
-    return home;
+    return { home: home.data, about: about.data };
   },
   head: ({ loaderData }) => {
-    const home = loaderData?.data;
+    const home = loaderData?.home;
     const title = joinLines(home?.titleLine1, home?.titleLine2) || SITE_NAME;
-    const description = joinLines(home?.subtitleLine1, home?.subtitleLine2);
+    const description = loaderData?.about?.shortBio?.trim();
     return {
       meta: [{ title }, ...(description ? [{ name: "description", content: description }] : [])],
       links: SITE_URL ? [{ rel: "canonical", href: `${SITE_URL}/` }] : [],
