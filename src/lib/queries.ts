@@ -76,3 +76,13 @@ export const ALBUM_QUERY = `*[_type == "album" && slug.current == $slug][0]{
     "gallery": gallery[defined(asset)]{ asset, crop, hotspot, alt }
   }
 }`;
+
+// Contato: três itens do "Banco de Recursos", achados pelo título exato
+// (não mude esses nomes no painel).
+export const CONTACT_QUERY = `{
+  "text": pt::text(*[_type == "supportAsset" && title == "Texto para Orçamento"][0].textContent),
+  "details": pt::text(
+    *[_type == "supportAsset" && title == "Texto para Atendimento e Valores"][0].textContent
+  ),
+  "photo": *[_type == "supportAsset" && title == "MS_Bancada"][0].imageAsset{ asset, crop, hotspot }
+}`;

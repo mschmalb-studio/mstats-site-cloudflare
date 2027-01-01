@@ -100,7 +100,7 @@ export function WorkViewer({ works, slug, onChange, onClose }: Props) {
       </div>
 
       {/* O título não aparece na tela, mas é lido para quem não enxerga a foto. */}
-      <p className="visually-hidden" aria-live="polite">
+      <p className="sr-only" aria-live="polite">
         {work.title}, foto {photos.indexOf(photo) + 1} de {photos.length}
       </p>
 

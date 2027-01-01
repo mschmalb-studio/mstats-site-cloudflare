@@ -2,10 +2,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AboutSection } from "@/components/AboutSection";
 import { AlbumsSection } from "@/components/AlbumsSection";
+import { ContactSection } from "@/components/ContactSection";
 import { Hero } from "@/components/Hero";
 import { SITE_NAME, SITE_URL } from "@/config/site";
 import { aboutQueryOptions } from "@/hooks/useAbout";
 import { albumsQueryOptions } from "@/hooks/useAlbums";
+import { contactQueryOptions } from "@/hooks/useContact";
 import { heroLines, homeQueryOptions, useHome } from "@/hooks/useHome";
 
 export const Route = createFileRoute("/")({
@@ -14,6 +16,7 @@ export const Route = createFileRoute("/")({
       context.queryClient.ensureQueryData(homeQueryOptions),
       context.queryClient.ensureQueryData(aboutQueryOptions),
       context.queryClient.ensureQueryData(albumsQueryOptions),
+      context.queryClient.ensureQueryData(contactQueryOptions),
     ]);
     return { home: home.data, about: about.data };
   },
@@ -37,10 +40,7 @@ function joinLines(...lines: (string | null | undefined)[]) {
 }
 
 // Lugares reservados para as próximas seções. Cada um sai daqui quando a seção for criada.
-const UPCOMING_SECTIONS = [
-  { id: "contato", title: "Contato" },
-  { id: "faq", title: "FAQ" },
-];
+const UPCOMING_SECTIONS = [{ id: "faq", title: "FAQ" }];
 
 function Index() {
   const { data: home, error } = useHome();
@@ -63,6 +63,7 @@ function Index() {
       <Hero home={home} />
       <AboutSection />
       <AlbumsSection />
+      <ContactSection />
       {UPCOMING_SECTIONS.map((section) => (
         <section key={section.id} id={section.id} className="upcoming">
           <h2>{section.title}</h2>
