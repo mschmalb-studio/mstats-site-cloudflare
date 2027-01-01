@@ -1,10 +1,9 @@
 // SOBRE: bio curta em destaque, bio completa que abre na própria página e foto.
 import { useCallback, useRef, useState } from "react";
-import { flushSync } from "react-dom";
 import { paragraphs, useAbout } from "@/hooks/useAbout";
 import { useCloseWhenGone } from "@/hooks/useCloseWhenGone";
 import { photoSrcSet, photoUrl } from "@/lib/image";
-import { scrollToTopOf } from "@/lib/scroll";
+import { changeWithoutScrollJump, scrollToTopOf } from "@/lib/scroll";
 
 export function AboutSection() {
   const about = useAbout();
@@ -19,7 +18,7 @@ export function AboutSection() {
   // Abrir: no celular, a tela vai para o começo do texto; no computador, onde tudo
   // cabe ao lado da foto, vai para o começo da seção.
   const handleOpen = () => {
-    flushSync(() => setOpen(true));
+    changeWithoutScrollJump(() => setOpen(true));
     const isPhone = window.matchMedia("(max-width: 760px)").matches;
     fullBio.current?.focus({ preventScroll: true });
     (isPhone ? fullBio : section).current?.scrollIntoView({ block: "start" });
@@ -29,7 +28,7 @@ export function AboutSection() {
   const handleClose = () => {
     if (!section.current) return;
     scrollToTopOf(section.current, () => {
-      flushSync(close);
+      changeWithoutScrollJump(close);
       openButton.current?.focus({ preventScroll: true });
     });
   };
