@@ -1,23 +1,19 @@
 // TRABALHOS: capas dos álbuns cobertas por uma folha de papel vegetal.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { type AlbumCover, useAlbums } from "@/hooks/useAlbums";
 import { photoSrcSet, photoUrl } from "@/lib/image";
 
 export function AlbumsSection() {
   const albums = useAlbums();
-  // No celular: qual álbum está com a folha levantada pelo toque.
+  // No celular: qual álbum está com a folha levantada pelo dedo.
   const [lifted, setLifted] = useState<string | null>(null);
 
-  // A folha volta quando a pessoa rola a página.
+  // Ao voltar de um álbum, o celular mostra a página como estava: cobre tudo de novo.
   useEffect(() => {
-    if (!lifted) return;
-    const start = window.scrollY;
-    const onScroll = () => {
-      if (Math.abs(window.scrollY - start) > 24) setLifted(null);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [lifted]);
+    const cover = () => setLifted(null);
+    window.addEventListener("pageshow", cover);
+    return () => window.removeEventListener("pageshow", cover);
+  }, []);
 
   if (!albums.length) return null;
 
@@ -31,6 +27,7 @@ export function AlbumsSection() {
             album={album}
             lifted={lifted === album._id}
             onLift={() => setLifted(album._id)}
+            onCover={() => setLifted(null)}
           />
         ))}
       </div>
@@ -38,10 +35,14 @@ export function AlbumsSection() {
   );
 }
 
-type CardProps = { album: AlbumCover; lifted: boolean; onLift: () => void };
+type CardProps = {
+  album: AlbumCover;
+  lifted: boolean;
+  onLift: () => void;
+  onCover: () => void;
+};
 
-function AlbumCard({ album, lifted, onLift }: CardProps) {
-  const touch = useRef(false);
+function AlbumCard({ album, lifted, onLift, onCover }: CardProps) {
   const ready = album.works > 0;
   const photo = album.cover?.asset ? album.cover : album.firstPhoto;
   const className = ["album", ready ? "" : "album-soon", lifted ? "is-lifted" : ""].join(" ");
@@ -72,17 +73,15 @@ function AlbumCard({ album, lifted, onLift }: CardProps) {
     </>
   );
 
-  // Com mouse, a folha sai ao passar por cima e o clique abre o álbum.
-  // Com o dedo, o primeiro toque levanta a folha e o segundo abre o álbum.
+  // Com mouse, quem levanta a folha é o CSS. Com o dedo: encostar levanta, soltar abre
+  // o álbum e rolar cobre de novo (o navegador avisa a rolagem com "pointercancel").
   const events = {
     onPointerDown: (event: React.PointerEvent) => {
-      touch.current = event.pointerType === "touch";
+      if (event.pointerType === "touch") onLift();
     },
-    onClick: (event: React.MouseEvent) => {
-      if (!touch.current || lifted) return;
-      event.preventDefault();
-      onLift();
-    },
+    onPointerCancel: onCover,
+    // No "Em breve" não há o que abrir: a caveira fica à mostra um instante.
+    onPointerUp: ready ? undefined : () => window.setTimeout(onCover, 1200),
   };
 
   return ready ? (

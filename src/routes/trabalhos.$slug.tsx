@@ -30,10 +30,16 @@ function AlbumPage() {
 
   return (
     <main className="album-page">
-      <a className="text-button" href="/#trabalhos">
-        Todos os álbuns
-      </a>
-      <h1>{album.name}</h1>
+      <div className="album-head">
+        {/* No computador aparece o texto; no celular, o X ao lado do nome. */}
+        <a className="album-back" href="/#trabalhos">
+          <span>Todos os álbuns</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4l16 16M20 4L4 20" />
+          </svg>
+        </a>
+        <h1>{album.name}</h1>
+      </div>
       {paragraphs(album.text).map((text) => (
         <p key={text} className="album-text">
           {text}
