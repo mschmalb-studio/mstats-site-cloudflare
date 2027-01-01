@@ -942,6 +942,16 @@ html:has(dialog[open]) {
     height: min(100vw, 640px);
   }
 
+  /* A foto termina escurecendo aos poucos, sem corte seco contra o fundo. */
+  .contact-photo::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: auto 0 0;
+    height: 40%;
+    background: linear-gradient(to top, var(--color-primary), transparent);
+  }
+
   .contact-box {
     width: 100%;
   }
@@ -1033,8 +1043,10 @@ html:has(dialog[open]) {
 }
 
 /* No computador, guarda o lugar da barra de rolagem, para a página não "andar". */
-html:has(.sheet[open]) {
-  scrollbar-gutter: stable;
+@media (min-width: 761px) {
+  html:has(.sheet[open]) {
+    scrollbar-gutter: stable;
+  }
 }
 
 /* ---- Lugar das próximas seções (provisório) ---- */
