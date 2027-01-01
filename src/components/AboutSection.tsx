@@ -4,6 +4,7 @@ import { flushSync } from "react-dom";
 import { paragraphs, useAbout } from "@/hooks/useAbout";
 import { useCloseWhenGone } from "@/hooks/useCloseWhenGone";
 import { photoSrcSet, photoUrl } from "@/lib/image";
+import { scrollToTopOf } from "@/lib/scroll";
 
 export function AboutSection() {
   const about = useAbout();
@@ -24,11 +25,13 @@ export function AboutSection() {
     (isPhone ? fullBio : section).current?.scrollIntoView({ block: "start" });
   };
 
-  // Fechar: volta para o começo da seção.
+  // Fechar: sobe até o começo da seção e só então recolhe o texto.
   const handleClose = () => {
-    flushSync(() => setOpen(false));
-    openButton.current?.focus({ preventScroll: true });
-    section.current?.scrollIntoView({ block: "start" });
+    if (!section.current) return;
+    scrollToTopOf(section.current, () => {
+      flushSync(close);
+      openButton.current?.focus({ preventScroll: true });
+    });
   };
 
   if (!about) return null;

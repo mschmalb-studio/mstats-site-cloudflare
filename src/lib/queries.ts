@@ -42,3 +42,35 @@ export const ABOUT_QUERY = `*[_type == "person"] | order(_createdAt asc)[0]{
   "portrait": profileImage{ asset, crop, hotspot, alt },
   "banner": coverImage{ asset, crop, hotspot, alt }
 }`;
+
+// Quais trabalhos entram num álbum: os escolhidos à mão e os das categorias ligadas
+// a ele em "Filtrar por Categorias" (e, se houver, com uma das tags do álbum).
+const IN_ALBUM = `_type == "project" && defined(mainImage.asset) && (
+  _id in ^.manualProjects[]._ref ||
+  (category._ref in ^.filterCategories[]._ref &&
+    (count(coalesce(^.filterTags, [])) == 0 || count(tags[@ in ^.^.filterTags]) > 0))
+)`;
+
+// Menu "Álbuns" do painel: capas da página inicial, na ordem em que foram criados.
+// O nome curto vem do "Subtítulo"; sem ele, usa o título.
+export const ALBUMS_QUERY = `*[_type == "album" && !defined(parentAlbum) && defined(slug.current)]
+  | order(_createdAt asc){
+  _id,
+  "name": coalesce(subtitle, title),
+  "slug": slug.current,
+  "works": count(*[${IN_ALBUM}]),
+  "cover": coverImage{ asset, crop, hotspot, alt },
+  "firstPhoto": *[${IN_ALBUM}] | order(_createdAt desc)[0].mainImage{ asset, crop, hotspot, alt }
+}`;
+
+// Um álbum com os seus trabalhos, do mais novo para o mais antigo.
+export const ALBUM_QUERY = `*[_type == "album" && slug.current == $slug][0]{
+  "name": coalesce(subtitle, title),
+  "slug": slug.current,
+  "text": pt::text(body),
+  "works": *[${IN_ALBUM}] | order(_createdAt desc){
+    _id,
+    title,
+    "photo": mainImage{ asset, crop, hotspot, alt }
+  }
+}`;

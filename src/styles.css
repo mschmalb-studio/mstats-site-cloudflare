@@ -21,6 +21,8 @@
   --hero-margin: 0px; /* margem em volta da abertura: 0px = de ponta a ponta */
   --hero-shade: 86%; /* escuro atrás do nome: menos = vídeo mais claro */
   --grain: 0.09; /* granulado do vídeo e das fotos: 0 = sem granulado */
+  --paper: 46%; /* papel vegetal dos álbuns: menos = mais transparente */
+  --paper-blur: 7px; /* desfoque da foto atrás do papel */
   --header-height: 72px;
   --side: 56px; /* respiro nas laterais do site */
 }
@@ -106,6 +108,26 @@
   .section {
     padding-block: 72px;
   }
+}
+
+/* Seção que continua a anterior: uma linha no lugar do respiro de cima. */
+.section-joined {
+  padding-top: 0;
+}
+
+.section-joined::before {
+  content: "";
+  display: block;
+  margin-bottom: 24px;
+  border-top: 1px solid var(--color-primary);
+}
+
+.section-title {
+  margin-bottom: 40px;
+  font-size: clamp(32px, 2.8vw, 44px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
 }
 
 /* Granulado por cima de fotos e vídeos */
@@ -437,6 +459,203 @@ html:has(.menu[open]) {
   .about-photo {
     aspect-ratio: 16 / 9;
     margin-inline: calc(-1 * var(--side));
+  }
+}
+
+/* ---- Trabalhos: capas dos álbuns ---- */
+.albums,
+.works {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.album {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--color-primary);
+  color: var(--color-secondary);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.album > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Escuro embaixo, para o nome aparecer sobre a foto */
+.album > img + .album-label::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -72px 0 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-primary) 80%, transparent),
+    transparent
+  );
+}
+
+.album-label {
+  position: absolute;
+  z-index: 0;
+  inset: auto 0 0;
+  padding: 0 20px 16px;
+}
+
+.album-label b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.33vw, 56px);
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.album-label small {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* A folha sobe e o nome dentro dela desce na mesma medida, então ele parece parado. */
+.album-sheet,
+.album-sheet .album-label {
+  transition: transform 0.7s cubic-bezier(0.6, 0, 0.15, 1);
+}
+
+.album-sheet {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-secondary) var(--paper), transparent);
+  -webkit-backdrop-filter: blur(var(--paper-blur)) grayscale(0.35);
+  backdrop-filter: blur(var(--paper-blur)) grayscale(0.35);
+  color: var(--color-primary);
+}
+
+.album-sheet .album-label {
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.album.is-lifted .album-sheet,
+.album:focus-visible .album-sheet {
+  transform: translateY(-101%);
+}
+
+.album.is-lifted .album-sheet .album-label,
+.album:focus-visible .album-sheet .album-label {
+  transform: translateY(101%);
+}
+
+@media (hover: hover) {
+  .album:hover .album-sheet {
+    transform: translateY(-101%);
+  }
+
+  .album:hover .album-sheet .album-label {
+    transform: translateY(101%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .album-sheet,
+  .album-sheet .album-label {
+    transition: none;
+  }
+}
+
+/* Álbum ainda sem trabalhos: a caveira vermelha no lugar da foto */
+.album-soon {
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-secondary));
+  color: var(--color-primary);
+}
+
+.album-soon .stamp {
+  position: absolute;
+  inset: 0 0 12%;
+  width: 62%;
+  height: auto;
+  aspect-ratio: 1;
+  margin: auto;
+}
+
+/* ---- Página de um álbum ---- */
+.album-page {
+  padding: calc(var(--header-height) + 40px) var(--side) 120px;
+}
+
+.album-page h1 {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(56px, 7.8vw, 128px);
+  line-height: 1.1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.album-text {
+  max-width: 640px;
+  margin-top: 20px;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.55;
+}
+
+.works {
+  margin-top: 56px;
+}
+
+.work {
+  aspect-ratio: 4 / 5;
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-secondary));
+}
+
+.work img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 1100px) {
+  .works {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .albums {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .albums,
+  .works {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .album-label {
+    padding: 0 12px 10px;
+  }
+
+  .album-label b {
+    font-size: clamp(26px, 8vw, 40px);
+  }
+
+  .album-page {
+    padding-top: calc(var(--header-height) + 20px);
+    padding-bottom: 72px;
+  }
+
+  .works {
+    margin: 32px calc(12px - var(--side)) 0;
   }
 }
 
