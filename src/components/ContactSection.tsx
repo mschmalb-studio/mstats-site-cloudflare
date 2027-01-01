@@ -1,5 +1,5 @@
 // CONTATO: foto de ponta a ponta, texto do orçamento, botão do WhatsApp
-// e a janela "Como trabalho e valores".
+// e a janela "Atendimento e valores".
 import { useRef } from "react";
 import { paragraphs } from "@/hooks/useAbout";
 import { useContact } from "@/hooks/useContact";
@@ -58,7 +58,7 @@ export function ContactSection() {
               aria-haspopup="dialog"
               onClick={() => details.current?.showModal()}
             >
-              Como trabalho e valores
+              Atendimento e valores
             </button>
           )}
         </div>
@@ -68,15 +68,15 @@ export function ContactSection() {
       <dialog
         ref={details}
         className="sheet"
-        aria-labelledby="como-trabalho"
+        aria-labelledby="atendimento-e-valores"
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
       >
         <div className="sheet-content">
           <div className="sheet-head">
-            <h2 id="como-trabalho" className="section-title">
-              Como trabalho e valores
+            <h2 id="atendimento-e-valores" className="section-title">
+              Atendimento e valores
             </h2>
             <button
               type="button"

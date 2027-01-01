@@ -963,7 +963,7 @@ html:has(dialog[open]) {
   }
 }
 
-/* ---- Janela "Como trabalho e valores" ---- */
+/* ---- Janela "Atendimento e valores" ---- */
 .sheet {
   width: min(680px, 100%);
   max-width: none;
