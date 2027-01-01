@@ -250,9 +250,9 @@
 
 .menu-nav {
   display: flex;
-  flex: 1;
+  flex: 1; /* ocupa o resto da tela e deixa o botão de orçamento embaixo */
   flex-direction: column;
-  justify-content: center;
+  align-items: flex-start;
 }
 
 .menu-nav a {
