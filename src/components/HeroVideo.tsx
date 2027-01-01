@@ -24,7 +24,7 @@ export function HeroVideo({ video, videoMobile, image }: Props) {
   }, []);
 
   return (
-    <div className="hero-media">
+    <div className="hero-media grain">
       {hasVideo && state !== "photo" && (
         <video
           ref={player}

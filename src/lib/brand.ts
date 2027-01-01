@@ -49,10 +49,15 @@ function safeFont(value: string | null | undefined) {
   return name && /^[\p{L}\p{N} -]+$/u.test(name) ? name : BRAND_DEFAULTS.font;
 }
 
+// Só aceita imagens que vêm do próprio Sanity.
+function safeImage(value: string | null | undefined) {
+  return value && /^https:\/\/cdn\.sanity\.io\/[\w/.-]+$/.test(value) ? value : null;
+}
+
 export function resolveBrand(data: BrandSettings | null) {
   return {
     favicon: data?.favicon ?? null,
-    icon: data?.icon ?? null,
+    icon: safeImage(data?.icon),
     colorPrimary: safeColor(data?.colorPrimary, BRAND_DEFAULTS.colorPrimary),
     colorSecondary: safeColor(data?.colorSecondary, BRAND_DEFAULTS.colorSecondary),
     colorAccent: safeColor(data?.colorAccent, BRAND_DEFAULTS.colorAccent),
@@ -90,6 +95,7 @@ export function brandCssText(brand: ResolvedBrand) {
     `--font-heading:${fontFamily(brand.fontHeading)}`,
     `--font-subheading:${fontFamily(brand.fontSubheading)}`,
     `--font-body:${fontFamily(brand.fontBody)}`,
+    ...(brand.icon ? [`--brand-icon:url("${brand.icon}?w=240")`] : []),
     `--font-display:${fontFamily(DISPLAY_FONT)}`,
   ].join(";")}}`;
 }

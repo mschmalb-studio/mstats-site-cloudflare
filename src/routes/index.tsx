@@ -1,11 +1,19 @@
 // PÁGINA INICIAL: reúne as seções, na ordem em que aparecem.
 import { createFileRoute } from "@tanstack/react-router";
+import { AboutSection } from "@/components/AboutSection";
 import { Hero } from "@/components/Hero";
 import { SITE_NAME, SITE_URL } from "@/config/site";
+import { aboutQueryOptions } from "@/hooks/useAbout";
 import { heroLines, homeQueryOptions, useHome } from "@/hooks/useHome";
 
 export const Route = createFileRoute("/")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(homeQueryOptions),
+  loader: async ({ context }) => {
+    const [home] = await Promise.all([
+      context.queryClient.ensureQueryData(homeQueryOptions),
+      context.queryClient.ensureQueryData(aboutQueryOptions),
+    ]);
+    return home;
+  },
   head: ({ loaderData }) => {
     const home = loaderData?.data;
     const title = joinLines(home?.titleLine1, home?.titleLine2) || SITE_NAME;
@@ -27,7 +35,6 @@ function joinLines(...lines: (string | null | undefined)[]) {
 
 // Lugares reservados para as próximas seções. Cada um sai daqui quando a seção for criada.
 const UPCOMING_SECTIONS = [
-  { id: "sobre", title: "Sobre" },
   { id: "trabalhos", title: "Trabalhos" },
   { id: "contato", title: "Contato" },
   { id: "faq", title: "FAQ" },
@@ -52,6 +59,7 @@ function Index() {
   return (
     <main>
       <Hero home={home} />
+      <AboutSection />
       {UPCOMING_SECTIONS.map((section) => (
         <section key={section.id} id={section.id} className="upcoming">
           <h2>{section.title}</h2>

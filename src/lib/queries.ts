@@ -32,3 +32,13 @@ export const HOME_QUERY = `*[_type == "homeSettings"][0]{
   ctaPrimaryText,
   ctaSecondaryText
 }`;
+
+// Menu "Pessoas" do painel: a primeira pessoa cadastrada.
+// "Foto de Perfil" aparece em pé no computador; "Foto de Capa / Banner", deitada no celular.
+export const ABOUT_QUERY = `*[_type == "person"] | order(_createdAt asc)[0]{
+  name,
+  shortBio,
+  "bio": pt::text(bio),
+  "portrait": profileImage{ asset, crop, hotspot, alt },
+  "banner": coverImage{ asset, crop, hotspot, alt }
+}`;
