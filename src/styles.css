@@ -320,14 +320,6 @@ html:has(.menu[open]) {
   }
 }
 
-/* No celular, a abertura nunca passa da proporção do vídeo vertical (9:16).
-   Sem isso, telas compridas cortam as laterais e o vídeo parece ter zoom. */
-@media (max-width: 760px) and (orientation: portrait) {
-  .hero {
-    min-height: min(100svh - 2 * var(--hero-margin), 100vw * 16 / 9);
-  }
-}
-
 @media (max-width: 600px) {
   .hero-buttons {
     flex-direction: column;
