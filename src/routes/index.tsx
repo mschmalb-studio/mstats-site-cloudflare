@@ -1,7 +1,8 @@
-// PÁGINA INICIAL. Por enquanto é só um teste da ligação com o Sanity.
+// PÁGINA INICIAL: reúne as seções, na ordem em que aparecem.
 import { createFileRoute } from "@tanstack/react-router";
+import { Hero } from "@/components/Hero";
 import { SITE_NAME, SITE_URL } from "@/config/site";
-import { homeQueryOptions, useHome } from "@/hooks/useHome";
+import { heroLines, homeQueryOptions, useHome } from "@/hooks/useHome";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(homeQueryOptions),
@@ -24,43 +25,38 @@ function joinLines(...lines: (string | null | undefined)[]) {
     .join(" ");
 }
 
+// Lugares reservados para as próximas seções. Cada um sai daqui quando a seção for criada.
+const UPCOMING_SECTIONS = [
+  { id: "sobre", title: "Sobre" },
+  { id: "trabalhos", title: "Trabalhos" },
+  { id: "contato", title: "Contato" },
+  { id: "faq", title: "FAQ" },
+];
+
 function Index() {
   const { data: home, error } = useHome();
 
-  if (error) {
-    return (
-      <main className="page">
-        <h1 className="page-title">{SITE_NAME}</h1>
-        <p className="page-subtitle">Sem conexão com o Sanity. Tente de novo em instantes.</p>
-      </main>
-    );
-  }
-
-  const title = [home?.titleLine1, home?.titleLine2].filter((line) => line?.trim());
-  const subtitle = [home?.subtitleLine1, home?.subtitleLine2].filter((line) => line?.trim());
-
-  if (!title.length && !subtitle.length) {
+  if (error || !home || !heroLines(home).length) {
     return (
       <main className="page">
         <h1 className="page-title">{SITE_NAME}</h1>
         <p className="page-subtitle">
-          Conectado ao Sanity. Falta preencher e publicar a “Página Inicial” no painel.
+          {error
+            ? "Não foi possível carregar o conteúdo. Tente de novo em instantes."
+            : "Falta preencher e publicar a “Página Inicial” no painel."}
         </p>
       </main>
     );
   }
 
   return (
-    <main className="page">
-      <h1 className="page-title">
-        {(title.length ? title : [SITE_NAME]).map((line, index) => (
-          <span key={index}>{line} </span>
-        ))}
-      </h1>
-      {subtitle.map((line, index) => (
-        <p key={index} className="page-subtitle">
-          {line}
-        </p>
+    <main>
+      <Hero home={home} />
+      {UPCOMING_SECTIONS.map((section) => (
+        <section key={section.id} id={section.id} className="upcoming">
+          <h2>{section.title}</h2>
+          <p>Seção em construção</p>
+        </section>
       ))}
     </main>
   );

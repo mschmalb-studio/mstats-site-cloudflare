@@ -1,7 +1,9 @@
 // CORES E FONTES DA MARCA: confere o que veio do Sanity e prepara para o site usar.
+import { DISPLAY_FONT } from "@/config/site";
 
 export type BrandSettings = {
   favicon: string | null;
+  icon: string | null;
   colorPrimary: string | null;
   colorSecondary: string | null;
   colorAccent: string | null;
@@ -22,7 +24,7 @@ export const BRAND_DEFAULTS = {
 // não existe faz a fonte inteira não carregar. Fonte fora da lista usa só a normal (400).
 const FONT_WEIGHTS: Record<string, string> = {
   Montserrat: "400;600;800",
-  Inter: "400;600;800",
+  Inter: "400;500;600;800",
   "Plus Jakarta Sans": "400;600;800",
   Prata: "400",
   "Cormorant Garamond": "400;600",
@@ -50,6 +52,7 @@ function safeFont(value: string | null | undefined) {
 export function resolveBrand(data: BrandSettings | null) {
   return {
     favicon: data?.favicon ?? null,
+    icon: data?.icon ?? null,
     colorPrimary: safeColor(data?.colorPrimary, BRAND_DEFAULTS.colorPrimary),
     colorSecondary: safeColor(data?.colorSecondary, BRAND_DEFAULTS.colorSecondary),
     colorAccent: safeColor(data?.colorAccent, BRAND_DEFAULTS.colorAccent),
@@ -87,5 +90,6 @@ export function brandCssText(brand: ResolvedBrand) {
     `--font-heading:${fontFamily(brand.fontHeading)}`,
     `--font-subheading:${fontFamily(brand.fontSubheading)}`,
     `--font-body:${fontFamily(brand.fontBody)}`,
+    `--font-display:${fontFamily(DISPLAY_FONT)}`,
   ].join(";")}}`;
 }

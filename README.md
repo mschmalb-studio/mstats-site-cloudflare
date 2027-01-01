@@ -17,8 +17,9 @@ Site pessoal de tatuagem e arte. O conteúdo vem do Sanity; o código fica aqui.
 | -------------------------------------- | ---------------------- |
 | Textos, cores e fontes                 | Painel do Sanity       |
 | Ajustes fixos, domínio, Google e Umami | `src/config/site.ts`   |
-| Página inicial                         | `src/routes/index.tsx` |
-| Visual                                 | `src/styles.css`       |
+| Ordem das seções da página inicial     | `src/routes/index.tsx` |
+| Cada seção (header, abertura...)       | `src/components/`      |
+| Visual (ajustes rápidos no começo)     | `src/styles.css`       |
 | O que o site busca no Sanity           | `src/lib/queries.ts`   |
 
 ## Antes do lançamento

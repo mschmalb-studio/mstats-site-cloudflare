@@ -7,6 +7,11 @@ export type HomeSettings = {
   titleLine2: string | null;
   subtitleLine1: string | null;
   subtitleLine2: string | null;
+  image: { url: string | null; alt: string | null } | null;
+  video: string | null;
+  videoMobile: string | null;
+  ctaPrimaryText: string | null;
+  ctaSecondaryText: string | null;
 };
 
 // Busca a Página Inicial. "error" separa "sem conexão" de "painel ainda vazio".
@@ -30,4 +35,15 @@ export const homeQueryOptions = queryOptions({
 
 export function useHome() {
   return useSuspenseQuery(homeQueryOptions).data;
+}
+
+// Linhas da abertura: cada palavra do nome (linha 1 do painel) ocupa uma linha;
+// os outros campos ficam inteiros.
+export function heroLines(home: HomeSettings) {
+  return [
+    ...(home.titleLine1?.trim().split(/\s+/) ?? []),
+    home.titleLine2?.trim(),
+    home.subtitleLine1?.trim(),
+    home.subtitleLine2?.trim(),
+  ].filter((line): line is string => !!line);
 }

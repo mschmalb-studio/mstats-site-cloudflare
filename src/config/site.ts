@@ -7,6 +7,16 @@
 export const SANITY_PROJECT_ID = "ihq35zuq";
 export const SANITY_DATASET = "production";
 
+// ---- Visual ----
+// Fonte do nome na abertura e dos títulos grandes (do Google Fonts).
+// As outras fontes são escolhidas no painel, em "Identidade Visual".
+export const DISPLAY_FONT = "Anton";
+
+// ---- WhatsApp ----
+// Mensagem que já vem escrita quando a pessoa toca em "Peça um orçamento".
+// O número vem do painel, em "Dados da Empresa".
+export const WHATSAPP_MESSAGE = "Olá Marcelo, vim pelo seu site. Gostaria de pedir um orçamento.";
+
 // ---- Google ----
 // false = o site pede aos buscadores para não aparecer nas buscas (em construção).
 // true  = o site pode aparecer. Mude só no lançamento.

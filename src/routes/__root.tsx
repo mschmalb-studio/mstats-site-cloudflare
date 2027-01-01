@@ -2,17 +2,30 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HeadContent, Outlet, Scripts, createRootRouteWithContext } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { SITE_PUBLISHED, UMAMI_DOMAINS, UMAMI_WEBSITE_ID } from "@/config/site";
+import { Header } from "@/components/Header";
+import { DISPLAY_FONT, SITE_PUBLISHED, UMAMI_DOMAINS, UMAMI_WEBSITE_ID } from "@/config/site";
 import { brandQueryOptions } from "@/hooks/useBrand";
+import { siteQueryOptions } from "@/hooks/useSite";
 import { brandCssText, googleFontsUrl, resolveBrand } from "@/lib/brand";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   // O servidor busca as cores e fontes antes de enviar a página, para não "piscar".
-  loader: ({ context }) => context.queryClient.ensureQueryData(brandQueryOptions),
+  loader: async ({ context }) => {
+    const [brand] = await Promise.all([
+      context.queryClient.ensureQueryData(brandQueryOptions),
+      context.queryClient.ensureQueryData(siteQueryOptions),
+    ]);
+    return brand;
+  },
   head: ({ loaderData }) => {
     const brand = resolveBrand(loaderData?.data ?? null);
-    const fontUrl = googleFontsUrl([brand.fontHeading, brand.fontSubheading, brand.fontBody]);
+    const fontUrl = googleFontsUrl([
+      DISPLAY_FONT,
+      brand.fontHeading,
+      brand.fontSubheading,
+      brand.fontBody,
+    ]);
     return {
       meta: [
         { charSet: "utf-8" },
@@ -22,6 +35,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         ...(SITE_PUBLISHED ? [] : [{ name: "robots", content: "noindex, nofollow" }]),
       ],
       links: [
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
         { rel: "stylesheet", href: appCss },
         ...(fontUrl ? [{ rel: "stylesheet", href: fontUrl }] : []),
         { rel: "icon", href: brand.favicon ?? "/favicon.svg" },
@@ -65,8 +79,10 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { icon } = resolveBrand(Route.useLoaderData()?.data ?? null);
   return (
     <QueryClientProvider client={queryClient}>
+      <Header icon={icon} />
       {/* O <Outlet /> é o lugar onde cada página aparece. */}
       <Outlet />
     </QueryClientProvider>
