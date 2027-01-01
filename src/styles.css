@@ -21,10 +21,6 @@
   --hero-margin: 0px; /* margem em volta da abertura: 0px = de ponta a ponta */
   --hero-shade: 86%; /* escuro atrás do nome: menos = vídeo mais claro */
   --grain: 0.09; /* granulado do vídeo e das fotos: 0 = sem granulado */
-  --paper: 28%; /* papel vegetal dos álbuns: menos = mais transparente */
-  --paper-blur: 5px; /* desfoque da foto atrás do papel */
-  --paper-grain: 0.07; /* textura do papel: 0 = liso */
-  --grain-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96 0 0 0 0 .95 0 0 0 0 .91 0 0 0 -8 3.8'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
   --header-height: 72px;
   --side: 56px; /* respiro nas laterais do site */
 }
@@ -140,7 +136,7 @@
   z-index: 1;
   inset: 0;
   opacity: var(--grain);
-  background: var(--grain-tile);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96 0 0 0 0 .95 0 0 0 0 .91 0 0 0 -8 3.8'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
   pointer-events: none;
 }
 
@@ -510,7 +506,6 @@ html:has(.menu[open]) {
   overflow: hidden;
   background: var(--color-primary);
   color: var(--color-secondary);
-  -webkit-tap-highlight-color: transparent;
 }
 
 .album > img {
@@ -550,104 +545,10 @@ html:has(.menu[open]) {
 
 .album-label small {
   display: block;
-  margin-top: 4px;
+  margin-bottom: 4px;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.4;
-}
-
-/* O nome de baixo só aparece com a folha levantada; senão vira um borrão atrás dela. */
-.album > .album-label {
-  opacity: 0;
-  transition: opacity 0.35s;
-}
-
-.album.is-lifted > .album-label,
-.album:focus-visible > .album-label {
-  opacity: 1;
-}
-
-/* A folha sobe e o nome dentro dela desce na mesma medida, então ele parece parado. */
-.album-sheet,
-.album-sheet .album-label {
-  transition: transform 0.7s cubic-bezier(0.6, 0, 0.15, 1);
-}
-
-.album-sheet {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  overflow: hidden;
-  /* Um pouco mais opaco embaixo, para o nome continuar legível sobre fotos escuras. */
-  background: linear-gradient(
-    to top,
-    color-mix(in srgb, var(--color-secondary) calc(var(--paper) + 30%), transparent),
-    color-mix(in srgb, var(--color-secondary) var(--paper), transparent) 55%
-  );
-  -webkit-backdrop-filter: blur(var(--paper-blur)) grayscale(0.35);
-  backdrop-filter: blur(var(--paper-blur)) grayscale(0.35);
-  color: var(--color-primary);
-}
-
-/* Textura do papel: o mesmo granulado das fotos, em pontos escuros. */
-.album-sheet::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: var(--paper-grain);
-  background: var(--grain-tile);
-  filter: invert(1);
-}
-
-.album-sheet .album-label {
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-}
-
-.album.is-lifted .album-sheet,
-.album:focus-visible .album-sheet {
-  transform: translateY(-101%);
-}
-
-.album.is-lifted .album-sheet .album-label,
-.album:focus-visible .album-sheet .album-label {
-  transform: translateY(101%);
-}
-
-@media (hover: hover) {
-  .album:hover > .album-label {
-    opacity: 1;
-  }
-
-  .album:hover .album-sheet {
-    transform: translateY(-101%);
-  }
-
-  .album:hover .album-sheet .album-label {
-    transform: translateY(101%);
-  }
-}
-
-/* No toque a folha sai mais rápido, porque o álbum abre logo que o dedo solta. */
-@media (hover: none) {
-  .album-sheet,
-  .album-sheet .album-label {
-    transition-duration: 0.35s;
-    transition-timing-function: cubic-bezier(0.3, 0, 0.15, 1);
-  }
-
-  .album > .album-label {
-    transition-duration: 0.2s;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .album-sheet,
-  .album-sheet .album-label {
-    transition: none;
-  }
 }
 
 /* Álbum ainda sem trabalhos: a caveira vermelha no lugar da foto */
