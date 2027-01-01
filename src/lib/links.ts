@@ -27,3 +27,8 @@ export function menuItems(site: SiteSettings | null) {
     { label: "FAQ", href: "/#faq" },
   ];
 }
+
+// Mapa do Google já centralizado no endereço do painel (não precisa de chave nem cadastro).
+export function mapEmbedUrl(address: string) {
+  return `https://www.google.com/maps?q=${encodeURIComponent(address)}&hl=pt-BR&z=16&output=embed`;
+}

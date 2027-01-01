@@ -3,12 +3,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AboutSection } from "@/components/AboutSection";
 import { AlbumsSection } from "@/components/AlbumsSection";
 import { ContactSection } from "@/components/ContactSection";
+import { FaqSection } from "@/components/FaqSection";
 import { Hero } from "@/components/Hero";
+import { LocationSection } from "@/components/LocationSection";
 import { SITE_NAME, SITE_URL } from "@/config/site";
 import { aboutQueryOptions } from "@/hooks/useAbout";
 import { albumsQueryOptions } from "@/hooks/useAlbums";
 import { contactQueryOptions } from "@/hooks/useContact";
+import { faqQueryOptions } from "@/hooks/useFaq";
 import { heroLines, homeQueryOptions, useHome } from "@/hooks/useHome";
+import { studioQueryOptions } from "@/hooks/useStudio";
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
@@ -17,6 +21,8 @@ export const Route = createFileRoute("/")({
       context.queryClient.ensureQueryData(aboutQueryOptions),
       context.queryClient.ensureQueryData(albumsQueryOptions),
       context.queryClient.ensureQueryData(contactQueryOptions),
+      context.queryClient.ensureQueryData(studioQueryOptions),
+      context.queryClient.ensureQueryData(faqQueryOptions),
     ]);
     return { home: home.data, about: about.data };
   },
@@ -38,9 +44,6 @@ function joinLines(...lines: (string | null | undefined)[]) {
     .filter(Boolean)
     .join(" ");
 }
-
-// Lugares reservados para as próximas seções. Cada um sai daqui quando a seção for criada.
-const UPCOMING_SECTIONS = [{ id: "faq", title: "FAQ" }];
 
 function Index() {
   const { data: home, error } = useHome();
@@ -64,12 +67,8 @@ function Index() {
       <AboutSection />
       <AlbumsSection />
       <ContactSection />
-      {UPCOMING_SECTIONS.map((section) => (
-        <section key={section.id} id={section.id} className="upcoming">
-          <h2>{section.title}</h2>
-          <p>Seção em construção</p>
-        </section>
-      ))}
+      <LocationSection />
+      <FaqSection />
     </main>
   );
 }

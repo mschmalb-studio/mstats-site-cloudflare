@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { heroLines, heroMessage, type HomeSettings } from "@/hooks/useHome";
-import { menuItems, storeLink, whatsappUrl } from "@/lib/links";
+import { mapEmbedUrl, menuItems, storeLink, whatsappUrl } from "@/lib/links";
 
 describe("abertura", () => {
   const home = {
@@ -33,5 +33,10 @@ describe("links", () => {
     expect(menuItems({ phone: null, store }).map((item) => item.label)).not.toContain("Loja");
     const on = { phone: null, store: { ...store, showStore: true } };
     expect(menuItems(on).map((item) => item.label)).toContain("Loja");
+  });
+
+  it("monta o mapa a partir do endereço do painel", () => {
+    const url = new URL(mapEmbedUrl("Rua Marquês de Itu, 408 - Vila Buarque"));
+    expect(url.searchParams.get("q")).toBe("Rua Marquês de Itu, 408 - Vila Buarque");
   });
 });

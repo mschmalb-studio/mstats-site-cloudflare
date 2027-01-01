@@ -1,7 +1,7 @@
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import type { SanityPhoto } from "@/lib/image";
+import { panelQueryOptions } from "@/lib/panel";
 import { ABOUT_QUERY } from "@/lib/queries";
-import { sanityClient } from "@/lib/sanity";
 
 export type About = {
   name: string | null;
@@ -12,19 +12,7 @@ export type About = {
 };
 
 // Busca a pessoa cadastrada no painel. Se falhar, a seção só não aparece.
-export const aboutQueryOptions = queryOptions({
-  queryKey: ["about"],
-  queryFn: async () => {
-    try {
-      const data = await sanityClient.fetch<About | null>(ABOUT_QUERY, {}, { timeout: 10_000 });
-      return { data, error: false };
-    } catch (error) {
-      console.error(error);
-      return { data: null, error: true };
-    }
-  },
-  staleTime: 60_000,
-});
+export const aboutQueryOptions = panelQueryOptions<About>("about", ABOUT_QUERY);
 
 export function useAbout() {
   return useSuspenseQuery(aboutQueryOptions).data.data;

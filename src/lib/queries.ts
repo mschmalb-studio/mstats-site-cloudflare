@@ -86,3 +86,19 @@ export const CONTACT_QUERY = `{
   ),
   "photo": *[_type == "supportAsset" && title == "MS_Bancada"][0].imageAsset{ asset, crop, hotspot }
 }`;
+
+// Menu "Dados da Empresa" do painel: endereço, horário e foto do ambiente.
+export const STUDIO_QUERY = `*[_type == "companySettings"][0]{
+  address,
+  "city": cityStateZip,
+  "hours": openingHours,
+  "mapsUrl": googleMapsUrl,
+  "photo": environmentImage{ asset, crop, hotspot, alt }
+}`;
+
+// Menu "FAQ" do painel, na ordem em que as perguntas foram arrastadas.
+export const FAQ_QUERY = `*[_type == "faq" && defined(question)] | order(orderRank asc){
+  _id,
+  question,
+  "answer": pt::text(answer)
+}`;

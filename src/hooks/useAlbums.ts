@@ -1,5 +1,6 @@
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import type { SanityPhoto } from "@/lib/image";
+import { panelQueryOptions } from "@/lib/panel";
 import { ALBUM_QUERY, ALBUMS_QUERY } from "@/lib/queries";
 import { sanityClient } from "@/lib/sanity";
 
@@ -27,19 +28,7 @@ export type Album = { name: string; slug: string; text: string | null; works: Wo
 const MINIMUM_COVERS = 4;
 
 // Busca as capas dos álbuns. Se falhar, a seção só não aparece.
-export const albumsQueryOptions = queryOptions({
-  queryKey: ["albums"],
-  queryFn: async () => {
-    try {
-      const data = await sanityClient.fetch<AlbumCover[]>(ALBUMS_QUERY, {}, { timeout: 10_000 });
-      return { data, error: false };
-    } catch (error) {
-      console.error(error);
-      return { data: null, error: true };
-    }
-  },
-  staleTime: 60_000,
-});
+export const albumsQueryOptions = panelQueryOptions<AlbumCover[]>("albums", ALBUMS_QUERY);
 
 export function useAlbums() {
   return pickAlbums(useSuspenseQuery(albumsQueryOptions).data.data ?? []);
