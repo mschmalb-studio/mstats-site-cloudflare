@@ -99,29 +99,26 @@ export function WorkViewer({ works, slug, onChange, onClose }: Props) {
         />
       </div>
 
-      <div className="viewer-info">
-        <div>
-          <h2>{work.title}</h2>
-          <p aria-live="polite">
-            Foto {photos.indexOf(photo) + 1} de {photos.length}
-          </p>
+      {/* O título não aparece na tela, mas é lido para quem não enxerga a foto. */}
+      <p className="visually-hidden" aria-live="polite">
+        {work.title}, foto {photos.indexOf(photo) + 1} de {photos.length}
+      </p>
+
+      {photos.length > 1 && (
+        <div className="viewer-thumbs">
+          {photos.map((item, index) => (
+            <button
+              key={item.asset?._ref}
+              type="button"
+              aria-label={`Ver foto ${index + 1}`}
+              aria-current={item === photo || undefined}
+              onClick={() => setPhotoIndex(index)}
+            >
+              <img src={photoUrl(item, 4 / 5, 180)} alt="" />
+            </button>
+          ))}
         </div>
-        {photos.length > 1 && (
-          <div className="viewer-thumbs">
-            {photos.map((item, index) => (
-              <button
-                key={item.asset?._ref}
-                type="button"
-                aria-label={`Ver foto ${index + 1}`}
-                aria-current={item === photo || undefined}
-                onClick={() => setPhotoIndex(index)}
-              >
-                <img src={photoUrl(item, 4 / 5, 180)} alt="" />
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
+      )}
 
       {works.length > 1 && (
         <>

@@ -1,5 +1,5 @@
 // HEADER: por cima da abertura fica transparente, só com o menu.
-// Assim que a página rola, ganha fundo, linha e a caveira no lugar do nome.
+// Quando o nome da abertura encosta nele, ganha fundo, linha e a caveira.
 import { useLocation } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { HERO_ID } from "@/components/Hero";
@@ -11,21 +11,27 @@ export function Header({ icon }: { icon: string | null }) {
   const site = useSite();
   const items = menuItems(site);
   const whatsapp = whatsappUrl(site?.phone);
+  const header = useRef<HTMLElement>(null);
   const menu = useRef<HTMLDialogElement>(null);
   const [onPaper, setOnPaper] = useState(false);
 
   useEffect(() => {
-    const hero = document.getElementById(HERO_ID);
-    const update = () => setOnPaper(!hero || window.scrollY > 8); // sem abertura: sempre com fundo
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    const name = document.querySelector(`#${HERO_ID} h1`);
+    if (!name || !header.current) return setOnPaper(true); // página sem abertura
+    const limit = header.current.offsetHeight + 1;
+    const observer = new IntersectionObserver(
+      ([entry]) => setOnPaper(!!entry && entry.boundingClientRect.top < limit),
+      // Avisa quando o topo do nome cruza a linha de baixo do header.
+      { rootMargin: `-${limit}px 0px 100% 0px`, threshold: [0, 1] },
+    );
+    observer.observe(name);
+    return () => observer.disconnect();
   }, [pathname]);
 
   const close = () => menu.current?.close();
 
   return (
-    <header className={onPaper ? "header is-on-paper" : "header"}>
+    <header ref={header} className={onPaper ? "header is-on-paper" : "header"}>
       <a className="header-brand" href="/#inicio" aria-label="Voltar ao início">
         {icon && <img src={`${icon}?w=132&auto=format`} alt="" width={44} height={44} />}
       </a>

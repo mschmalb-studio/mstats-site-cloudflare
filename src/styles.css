@@ -129,6 +129,15 @@
   letter-spacing: -0.025em;
 }
 
+/* Texto só para leitores de tela */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 /* Granulado por cima de fotos e vídeos */
 .grain::before {
   content: "";
@@ -315,7 +324,7 @@ html:has(.menu[open]) {
   content: "";
   z-index: 2;
   background: linear-gradient(
-    to bottom,
+    to top,
     color-mix(in srgb, var(--color-primary) var(--hero-shade), transparent) 0%,
     color-mix(in srgb, var(--color-primary) 50%, transparent) 34%,
     color-mix(in srgb, var(--color-primary) 10%, transparent) 66%,
@@ -323,8 +332,9 @@ html:has(.menu[open]) {
   );
 }
 
-/* O bloco do nome e o dos botões dividem a altura por igual, o que deixa a mensagem
-   no meio. Em telas baixas ela desce, sem nunca encostar no nome. */
+/* Nome no canto inferior esquerdo e mensagem no centro. O espaço vazio de cima e o bloco
+   do nome dividem a altura por igual; se o nome precisar de mais espaço (celular pequeno),
+   a mensagem sobe, sem nunca encostar nele. */
 .hero-content {
   position: relative;
   z-index: 1;
@@ -332,12 +342,18 @@ html:has(.menu[open]) {
   flex: 1;
   flex-direction: column;
   align-self: stretch;
-  gap: 24px;
   min-width: 0;
-  padding: 22px var(--side) var(--side); /* 22px: nome na altura do menu */
+  padding-inline: var(--side);
+}
+
+.hero-content::before {
+  content: "";
+  flex: 1 1 var(--side); /* mesmo respiro que existe embaixo do nome */
+  min-height: var(--header-height);
 }
 
 .hero-message {
+  margin-block: 16px;
   font-family: var(--font-display);
   font-size: clamp(28px, 3.2vw, 60px);
   line-height: 1.2;
@@ -350,9 +366,19 @@ html:has(.menu[open]) {
   display: block;
 }
 
-.hero-name {
+.hero-foot {
+  display: flex;
   flex: 1 0 0;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
   min-height: min-content;
+  padding-bottom: var(--side);
+}
+
+.hero-name {
+  flex: 1;
+  min-width: 0;
   container-type: inline-size;
 }
 
@@ -371,14 +397,22 @@ html:has(.menu[open]) {
 
 .hero-buttons {
   display: flex;
-  flex: 1 0 0;
-  align-items: flex-end;
-  justify-content: flex-end;
+  flex: none;
   gap: 12px;
-  min-height: min-content;
 }
 
 @media (max-width: 1023px) {
+  .hero-foot {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: 28px;
+  }
+
+  .hero-name {
+    flex: none;
+  }
+
   /* A linha mais longa ocupa a largura toda; as outras acompanham o tamanho dela. */
   .hero-name h1 {
     font-size: min(calc(252cqw / var(--hero-letters)), 88px);
@@ -388,7 +422,16 @@ html:has(.menu[open]) {
 @media (max-width: 600px) {
   .hero-buttons {
     flex-direction: column;
-    align-items: stretch;
+  }
+}
+
+/* No computador o nome fica ao lado, e não embaixo: a mensagem vai para o centro exato. */
+@media (min-width: 1024px) and (min-height: 560px) {
+  .hero-message {
+    position: absolute;
+    inset: 50% var(--side) auto;
+    margin: 0;
+    transform: translateY(-50%);
   }
 }
 
@@ -686,7 +729,7 @@ html:has(.menu[open]) {
   grid-template:
     "close close close" 44px
     "previous photo next" minmax(0, 1fr)
-    "info info info" auto
+    "thumbs thumbs thumbs" auto
     / 72px minmax(0, 1fr) 72px;
   gap: 16px 24px;
 }
@@ -746,22 +789,10 @@ html:has(.menu[open]) {
   object-fit: contain;
 }
 
-.viewer-info {
-  grid-area: info;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px 32px;
-}
-
-.viewer-info h2 {
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
 .viewer-thumbs {
+  grid-area: thumbs;
   display: flex;
+  justify-content: safe center;
   gap: 8px;
   margin: -4px;
   padding: 4px;
@@ -804,30 +835,26 @@ html:has(.viewer[open]) {
     grid-template:
       "close close" 44px
       "photo photo" minmax(0, 1fr)
-      "info info" auto
-      "previous next" 52px
+      "thumbs thumbs" auto
+      "previous next" 56px
       / 1fr 1fr;
-    gap: 12px 8px;
+    gap: 16px 0;
   }
 
   .viewer-close {
     margin-right: 0;
   }
 
+  /* Sem caixa: uma linha de ponta a ponta e as setas logo abaixo. */
   .viewer-arrow {
-    height: 52px;
+    justify-items: start;
+    align-self: stretch;
+    height: auto;
+    border-width: 1px 0 0;
   }
 
-  .viewer-info {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .viewer-info div:first-child {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
+  .viewer-arrow:last-child {
+    justify-items: end;
   }
 }
 
@@ -841,19 +868,12 @@ html:has(.viewer[open]) {
     grid-template:
       "previous photo close" 44px
       "previous photo next" minmax(0, 1fr)
-      "info info info" auto
       / 56px minmax(0, 1fr) 56px;
     gap: 8px 16px;
   }
 
   .viewer-arrow {
     height: 56px;
-  }
-
-  .viewer-info div:first-child {
-    display: flex;
-    gap: 16px;
-    align-items: baseline;
   }
 
   .viewer-thumbs {
