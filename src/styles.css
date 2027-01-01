@@ -20,7 +20,7 @@
 :root {
   --hero-margin: 0px; /* margem em volta da abertura: 0px = de ponta a ponta */
   --hero-shade: 86%; /* escuro atrás do nome: menos = vídeo mais claro */
-  --hero-grain: 0.2; /* granulado do vídeo: 0 = sem granulado */
+  --hero-grain: 0.09; /* granulado do vídeo: 0 = sem granulado */
   --header-height: 72px;
   --side: 56px; /* respiro nas laterais do site */
 }
@@ -317,6 +317,14 @@ html:has(.menu[open]) {
   /* A linha mais longa ocupa a largura toda; as outras acompanham o tamanho dela. */
   .hero-name h1 {
     font-size: min(calc(252cqw / var(--hero-letters)), 88px);
+  }
+}
+
+/* No celular, a abertura nunca passa da proporção do vídeo vertical (9:16).
+   Sem isso, telas compridas cortam as laterais e o vídeo parece ter zoom. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .hero {
+    min-height: min(100svh - 2 * var(--hero-margin), 100vw * 16 / 9);
   }
 }
 
