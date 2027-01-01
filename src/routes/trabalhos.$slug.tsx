@@ -1,12 +1,18 @@
 // PÁGINA DE UM ÁLBUM: nome, texto do painel e a grade de trabalhos.
+// O trabalho aberto fica no endereço (?trabalho=dragao-azul): o "voltar" do celular fecha
+// a foto sem sair do álbum, e dá para mandar o link de um trabalho.
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
+import { useRef } from "react";
+import { WorkViewer } from "@/components/WorkViewer";
 import { SITE_NAME, SITE_URL } from "@/config/site";
 import { paragraphs } from "@/hooks/useAbout";
 import { albumQueryOptions } from "@/hooks/useAlbums";
 import { photoSrcSet, photoUrl } from "@/lib/image";
 
 export const Route = createFileRoute("/trabalhos/$slug")({
+  validateSearch: ({ trabalho }: { trabalho?: unknown }): { trabalho?: string } =>
+    typeof trabalho === "string" ? { trabalho } : {},
   loader: async ({ context, params }) => {
     const album = await context.queryClient.ensureQueryData(albumQueryOptions(params.slug));
     if (!album?.works.length) throw notFound();
@@ -25,8 +31,19 @@ export const Route = createFileRoute("/trabalhos/$slug")({
 
 function AlbumPage() {
   const { slug } = Route.useParams();
+  const { trabalho } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const router = useRouter();
+  const openedHere = useRef(false);
   const { data: album } = useSuspenseQuery(albumQueryOptions(slug));
   if (!album) return null;
+
+  const close = () => {
+    // Aberto por aqui: volta um passo. Aberto por um link direto: só limpa o endereço.
+    if (openedHere.current) router.history.back();
+    else void navigate({ search: {}, replace: true, resetScroll: false });
+    openedHere.current = false;
+  };
 
   return (
     <main className="album-page">
@@ -46,8 +63,15 @@ function AlbumPage() {
         </p>
       ))}
       <div className="works">
-        {album.works.map(({ _id, title, photo }, index) => (
-          <div key={_id} className="work">
+        {album.works.map(({ _id, title, slug: work, photo }, index) => (
+          <Link
+            key={_id}
+            className="work"
+            from={Route.fullPath}
+            search={{ trabalho: work }}
+            resetScroll={false}
+            onClick={() => (openedHere.current = true)}
+          >
             <img
               src={photoUrl(photo, 4 / 5, 720)}
               srcSet={photoSrcSet(photo, 4 / 5, [360, 540, 720, 1080])}
@@ -55,9 +79,19 @@ function AlbumPage() {
               alt={photo.alt ?? title}
               loading={index < 4 ? "eager" : "lazy"}
             />
-          </div>
+          </Link>
         ))}
       </div>
+      {album.works.some((work) => work.slug === trabalho) && trabalho && (
+        <WorkViewer
+          works={album.works}
+          slug={trabalho}
+          onChange={(next) =>
+            void navigate({ search: { trabalho: next }, replace: true, resetScroll: false })
+          }
+          onClose={close}
+        />
+      )}
     </main>
   );
 }

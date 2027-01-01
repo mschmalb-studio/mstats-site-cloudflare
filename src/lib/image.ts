@@ -23,3 +23,17 @@ export function photoUrl(photo: SanityPhoto, ratio: number, width: number) {
     .auto("format")
     .url();
 }
+
+// Foto inteira, na proporção original (só com o recorte feito à mão no painel, se houver).
+export function fullPhotoSrcSet(photo: SanityPhoto) {
+  return [720, 1080, 1600, 2200].map((width) => `${fullPhotoUrl(photo, width)} ${width}w`).join();
+}
+
+export function fullPhotoUrl(photo: SanityPhoto, width: number) {
+  return builder
+    .image(photo as SanityImageSource)
+    .width(width)
+    .fit("max")
+    .auto("format")
+    .url();
+}

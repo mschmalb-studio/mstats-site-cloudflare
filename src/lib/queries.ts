@@ -71,6 +71,8 @@ export const ALBUM_QUERY = `*[_type == "album" && slug.current == $slug][0]{
   "works": *[${IN_ALBUM}] | order(_createdAt desc){
     _id,
     title,
-    "photo": mainImage{ asset, crop, hotspot, alt }
+    "slug": slug.current,
+    "photo": mainImage{ asset, crop, hotspot, alt },
+    "gallery": gallery[defined(asset)]{ asset, crop, hotspot, alt }
   }
 }`;

@@ -12,7 +12,13 @@ export type AlbumCover = {
   firstPhoto: SanityPhoto | null;
 };
 
-export type Work = { _id: string; title: string; photo: SanityPhoto };
+export type Work = {
+  _id: string;
+  title: string;
+  slug: string;
+  photo: SanityPhoto;
+  gallery: SanityPhoto[] | null;
+};
 
 export type Album = { name: string; slug: string; text: string | null; works: Work[] };
 
@@ -53,3 +59,12 @@ export const albumQueryOptions = (slug: string) =>
     queryFn: () => sanityClient.fetch<Album | null>(ALBUM_QUERY, { slug }, { timeout: 10_000 }),
     staleTime: 60_000,
   });
+
+// Fotos do trabalho aberto: a capa primeiro e depois a galeria, sem repetir nenhuma.
+// Foto sem "Texto Alternativo" no painel usa o da capa.
+export function workPhotos({ photo, gallery, title }: Work): SanityPhoto[] {
+  const seen = new Set<string | undefined>();
+  return [photo, ...(gallery ?? [])]
+    .filter(({ asset }) => asset && !seen.has(asset._ref) && seen.add(asset._ref))
+    .map((item) => ({ ...item, alt: item.alt?.trim() || photo.alt?.trim() || title }));
+}
