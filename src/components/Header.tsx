@@ -1,5 +1,5 @@
 // HEADER: por cima da abertura fica transparente, só com o menu.
-// Quando a abertura termina de passar, ganha fundo, linha e a caveira.
+// Quando o nome da abertura encosta nele, ganha fundo, linha e a caveira.
 import { useLocation } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { HERO_ID } from "@/components/Hero";
@@ -16,14 +16,15 @@ export function Header({ icon }: { icon: string | null }) {
   const [onPaper, setOnPaper] = useState(false);
 
   useEffect(() => {
-    const hero = document.getElementById(HERO_ID);
-    if (!hero || !header.current) return setOnPaper(true); // página sem abertura
+    const name = document.querySelector(`#${HERO_ID} h1`);
+    if (!name || !header.current) return setOnPaper(true); // página sem abertura
+    const limit = header.current.offsetHeight + 1;
     const observer = new IntersectionObserver(
-      ([entry]) => setOnPaper(!entry?.isIntersecting),
-      // Desconta a altura do header: a troca acontece quando a abertura chega nele.
-      { rootMargin: `-${header.current.offsetHeight}px 0px 0px 0px` },
+      ([entry]) => setOnPaper(!!entry && entry.boundingClientRect.top < limit),
+      // Avisa quando o topo do nome cruza a linha de baixo do header.
+      { rootMargin: `-${limit}px 0px 100% 0px`, threshold: [0, 1] },
     );
-    observer.observe(hero);
+    observer.observe(name);
     return () => observer.disconnect();
   }, [pathname]);
 
