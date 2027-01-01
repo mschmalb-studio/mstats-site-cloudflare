@@ -1,20 +1,35 @@
 // SOBRE: bio curta em destaque, bio completa que abre na própria página e foto.
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { paragraphs, useAbout } from "@/hooks/useAbout";
+import { useCloseWhenGone } from "@/hooks/useCloseWhenGone";
 import { photoSrcSet, photoUrl } from "@/lib/image";
 
 export function AboutSection() {
   const about = useAbout();
   const [open, setOpen] = useState(false);
+  const section = useRef<HTMLElement>(null);
   const fullBio = useRef<HTMLDivElement>(null);
+  const openButton = useRef<HTMLButtonElement>(null);
 
-  // No computador a bio abre abaixo da foto: rola só o necessário para ela aparecer.
-  useEffect(() => {
-    const element = fullBio.current;
-    if (open && element && element.getBoundingClientRect().top > window.innerHeight * 0.6) {
-      element.scrollIntoView({ block: "nearest" });
-    }
-  }, [open]);
+  const close = useCallback(() => setOpen(false), []);
+  useCloseWhenGone(section, open, close);
+
+  // Abrir: no celular, a tela vai para o começo do texto; no computador, onde tudo
+  // cabe ao lado da foto, vai para o começo da seção.
+  const handleOpen = () => {
+    flushSync(() => setOpen(true));
+    const isPhone = window.matchMedia("(max-width: 760px)").matches;
+    fullBio.current?.focus({ preventScroll: true });
+    (isPhone ? fullBio : section).current?.scrollIntoView({ block: "start" });
+  };
+
+  // Fechar: volta para o começo da seção.
+  const handleClose = () => {
+    flushSync(() => setOpen(false));
+    openButton.current?.focus({ preventScroll: true });
+    section.current?.scrollIntoView({ block: "start" });
+  };
 
   if (!about) return null;
 
@@ -24,7 +39,7 @@ export function AboutSection() {
   const banner = about.banner?.asset ? about.banner : portrait;
 
   return (
-    <section id="sobre" className="section about">
+    <section ref={section} id="sobre" className={open ? "section about is-open" : "section about"}>
       <h2 className="sr-only">Sobre {about.name}</h2>
 
       <div className="about-intro">
@@ -33,26 +48,34 @@ export function AboutSection() {
             {text}
           </p>
         ))}
-        {rest.length > 0 && (
+        {rest.length > 0 && !open && (
           <div className="about-more">
             <span className="stamp" aria-hidden="true" />
             <button
+              ref={openButton}
               type="button"
               className="text-button"
-              aria-expanded={open}
+              aria-expanded={false}
               aria-controls="bio-completa"
-              onClick={() => setOpen(!open)}
+              onClick={handleOpen}
             >
-              {open ? "Fechar a bio" : "Ler a bio completa"}
+              Saiba mais
             </button>
           </div>
         )}
-      </div>
 
-      <div ref={fullBio} id="bio-completa" className="about-full" hidden={!open}>
-        {rest.map((text) => (
-          <p key={text}>{text}</p>
-        ))}
+        <div ref={fullBio} id="bio-completa" className="about-full" tabIndex={-1} hidden={!open}>
+          {rest.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+          {/* O carimbo no canto de baixo marca o fim do texto. */}
+          <div className="about-more about-end">
+            <button type="button" className="text-button" onClick={handleClose}>
+              Fechar
+            </button>
+            <span className="stamp" aria-hidden="true" />
+          </div>
+        </div>
       </div>
 
       {portrait && banner && (
