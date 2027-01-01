@@ -332,9 +332,8 @@ html:has(.menu[open]) {
   );
 }
 
-/* Nome no canto inferior esquerdo e mensagem no centro. O espaço vazio de cima e o bloco
-   do nome dividem a altura por igual; se o nome precisar de mais espaço (celular pequeno),
-   a mensagem sobe, sem nunca encostar nele. */
+/* Nome no canto inferior esquerdo e mensagem um pouco acima do meio, longe do nome.
+   Se o nome precisar de mais espaço (celular pequeno), a mensagem sobe junto. */
 .hero-content {
   position: relative;
   z-index: 1;
@@ -348,7 +347,7 @@ html:has(.menu[open]) {
 
 .hero-content::before {
   content: "";
-  flex: 1 1 var(--side); /* mesmo respiro que existe embaixo do nome */
+  flex: 0.75 1 var(--side); /* menor que o 1 do nome: a mensagem fica acima do meio */
   min-height: var(--header-height);
 }
 
@@ -425,11 +424,11 @@ html:has(.menu[open]) {
   }
 }
 
-/* No computador o nome fica ao lado, e não embaixo: a mensagem vai para o centro exato. */
+/* No computador o nome fica ao lado, e não embaixo: a mensagem tem altura própria. */
 @media (min-width: 1024px) and (min-height: 560px) {
   .hero-message {
     position: absolute;
-    inset: 50% var(--side) auto;
+    inset: 42% var(--side) auto; /* 50% = meio exato */
     margin: 0;
     transform: translateY(-50%);
   }
@@ -765,13 +764,16 @@ html:has(.menu[open]) {
   place-items: center;
   align-self: center;
   height: 72px;
-  border: 1px solid currentColor;
+}
+
+.viewer-arrow svg {
+  width: 36px;
+  height: 36px;
 }
 
 @media (hover: hover) {
   .viewer-arrow:hover {
-    background: var(--color-secondary);
-    color: var(--color-primary);
+    opacity: 0.6;
   }
 }
 
@@ -850,7 +852,12 @@ html:has(.viewer[open]) {
     justify-items: start;
     align-self: stretch;
     height: auto;
-    border-width: 1px 0 0;
+    border-top: 1px solid currentColor;
+  }
+
+  .viewer-arrow svg {
+    width: 28px;
+    height: 28px;
   }
 
   .viewer-arrow:last-child {
