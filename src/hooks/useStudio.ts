@@ -5,6 +5,7 @@ import { STUDIO_QUERY } from "@/lib/queries";
 
 export type Studio = {
   name: string | null;
+  workplace: string | null;
   instagram: string | null;
   address: string | null;
   city: string | null;

@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { formatPrice, isSoldOut, priceLabel, type Product, sampleProducts } from "@/hooks/useStore";
+import {
+  formatPrice,
+  isSoldOut,
+  priceLabel,
+  type Product,
+  productGroups,
+  sampleProducts,
+} from "@/hooks/useStore";
 
 const option = (price: number | null, soldOut = false) => ({
   key: `${price}-${soldOut}`,
@@ -32,6 +39,16 @@ describe("loja", () => {
     expect(priceLabel(product({ status: "comingSoon", options: [option(1, true)] }))).toBe(
       "Em breve",
     );
+  });
+
+  it("agrupa por categoria na ordem do painel, com os sem categoria no fim", () => {
+    const list = [null, "Stickers", "Prints", "Stickers"].map((category) => product({ category }));
+    expect(productGroups(list).map(({ name, items }) => [name, items.length])).toEqual([
+      ["Stickers", 2],
+      ["Prints", 1],
+      ["Outros", 1],
+    ]);
+    expect(productGroups([product({ category: null })])).toHaveLength(1);
   });
 
   it("monta a amostra com os destacados ou, sem nenhum, com os primeiros", () => {

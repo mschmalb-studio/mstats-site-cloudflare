@@ -59,24 +59,24 @@ const IN_ALBUM = `_type == "project" && defined(mainImage.asset) && (
     (count(coalesce(^.filterTags, [])) == 0 || count(tags[@ in ^.^.filterTags]) > 0))
 )`;
 
-// Menu "Álbuns" do painel: capas da página inicial, na ordem em que foram criados.
+// Menu "Álbuns" do painel: capas da página inicial, na ordem em que foram arrastados.
 // O nome curto vem do "Subtítulo"; sem ele, usa o título.
 export const ALBUMS_QUERY = `*[_type == "album" && !defined(parentAlbum) && defined(slug.current)]
-  | order(_createdAt asc){
+  | order(orderRank asc, _createdAt asc){
   _id,
   "name": coalesce(subtitle, title),
   "slug": slug.current,
   "works": count(*[${IN_ALBUM}]),
   "cover": coverImage{ asset, crop, hotspot, alt },
-  "firstPhoto": *[${IN_ALBUM}] | order(_createdAt desc)[0].mainImage{ asset, crop, hotspot, alt }
+  "firstPhoto": *[${IN_ALBUM}] | order(orderRank asc, _createdAt desc)[0].mainImage{ asset, crop, hotspot, alt }
 }`;
 
-// Um álbum com os seus trabalhos, do mais novo para o mais antigo.
+// Um álbum com os seus trabalhos, na ordem em que foram arrastados (os novos entram no topo).
 export const ALBUM_QUERY = `*[_type == "album" && slug.current == $slug][0]{
   "name": coalesce(subtitle, title),
   "slug": slug.current,
   "text": pt::text(body),
-  "works": *[${IN_ALBUM}] | order(_createdAt desc){
+  "works": *[${IN_ALBUM}] | order(orderRank asc, _createdAt desc){
     _id,
     title,
     "slug": slug.current,
@@ -95,9 +95,11 @@ export const CONTACT_QUERY = `{
   "photo": *[_type == "supportAsset" && title == "MS_Bancada"][0].imageAsset{ asset, crop, hotspot }
 }`;
 
-// Menu "Dados da Empresa" do painel: endereço, horário, redes e foto do ambiente.
+// Menu "Empresa / Studio" do painel: endereço, horário, redes e foto do ambiente.
+// O nome do studio vem de "Local de Trabalho", na primeira pessoa cadastrada.
 export const STUDIO_QUERY = `*[_type == "companySettings"][0]{
   "name": legalName,
+  "workplace": *[_type == "person"] | order(_createdAt asc)[0].workplace,
   instagram,
   address,
   "city": cityStateZip,
@@ -126,6 +128,7 @@ export const STORE_QUERY = `*[_type == "storeSettings" && showStore == true][0]{
     title,
     "slug": slug.current,
     status,
+    "category": productType,
     description,
     featured,
     "photo": mainImage{ asset, crop, hotspot, alt },

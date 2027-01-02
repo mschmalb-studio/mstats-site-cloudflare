@@ -1,6 +1,5 @@
 // RODAPÉ: logo, dados de contato e a caveira grande ao fundo. Aparece em todas as páginas.
 import type { ReactNode } from "react";
-import { STUDIO_NAME } from "@/config/site";
 import { useSite } from "@/hooks/useSite";
 import { useStudio } from "@/hooks/useStudio";
 import { instagramHandle, phoneLabel, whatsappUrl } from "@/lib/links";
@@ -28,7 +27,7 @@ export function Footer({ logo, icon }: Props) {
       <dl className="footer-info">
         {studio?.address && (
           <Info title="Endereço">
-            {[STUDIO_NAME, studio.address, studio.city].filter(Boolean).map((line) => (
+            {[studio.workplace, studio.address, studio.city].filter(Boolean).map((line) => (
               <span key={line}>{line}</span>
             ))}
           </Info>

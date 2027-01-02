@@ -1,5 +1,4 @@
 // LOCALIZAÇÃO: mapa, endereço, horário e foto do studio.
-import { STUDIO_NAME } from "@/config/site";
 import { useStudio } from "@/hooks/useStudio";
 import { photoSrcSet, photoUrl } from "@/lib/image";
 import { mapEmbedUrl } from "@/lib/links";
@@ -8,7 +7,7 @@ export function LocationSection() {
   const studio = useStudio();
   if (!studio?.address) return null;
 
-  const { address, city, hours, mapsUrl } = studio;
+  const { workplace, address, city, hours, mapsUrl } = studio;
   const photo = studio.photo?.asset ? studio.photo : null;
 
   return (
@@ -33,7 +32,7 @@ export function LocationSection() {
       )}
       <h2 className="section-title">Onde me encontrar</h2>
       <div className="location-info">
-        {STUDIO_NAME && <h3>{STUDIO_NAME}</h3>}
+        {workplace && <h3>{workplace}</h3>}
         <address>
           {address}
           <br />
@@ -48,7 +47,7 @@ export function LocationSection() {
       </div>
       <iframe
         className="location-map"
-        src={mapEmbedUrl([STUDIO_NAME, address, city].filter(Boolean).join(", "))}
+        src={mapEmbedUrl([workplace, address, city].filter(Boolean).join(", "))}
         title="Mapa com a localização do studio"
         loading="lazy"
       />

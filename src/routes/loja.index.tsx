@@ -4,7 +4,7 @@ import { PageHead } from "@/components/PageHead";
 import { ProductGrid } from "@/components/ProductGrid";
 import { SITE_NAME, SITE_URL } from "@/config/site";
 import { paragraphs } from "@/hooks/useAbout";
-import { storeQueryOptions, useStore } from "@/hooks/useStore";
+import { productGroups, storeQueryOptions, useStore } from "@/hooks/useStore";
 
 export const Route = createFileRoute("/loja/")({
   loader: async ({ context }) => {
@@ -25,6 +25,7 @@ export const Route = createFileRoute("/loja/")({
 function StorePage() {
   const store = useStore();
   if (!store) return null;
+  const groups = productGroups(store.products);
   const shipping = paragraphs(store.shippingInfo);
 
   return (
@@ -35,7 +36,17 @@ function StorePage() {
           {text}
         </p>
       ))}
-      <ProductGrid products={store.products} />
+      {/* Com uma categoria só (ou nenhuma), é uma lista única, sem títulos. */}
+      {groups.length > 1 ? (
+        groups.map(({ name, items }) => (
+          <section key={name} className="product-group">
+            <h2>{name}</h2>
+            <ProductGrid products={items} />
+          </section>
+        ))
+      ) : (
+        <ProductGrid products={store.products} />
+      )}
       {shipping.length > 0 && (
         <section className="shipping">
           <h2>Entregas e trocas</h2>

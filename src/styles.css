@@ -1114,8 +1114,16 @@ html:has(dialog[open]) {
   padding: 1px;
 }
 
-.inner-page .products {
+.inner-page > .products,
+.product-group {
   margin-top: 56px;
+}
+
+.product-group h2 {
+  margin-bottom: 20px;
+  font-size: clamp(24px, 2vw, 30px);
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .store .button {
@@ -1271,8 +1279,12 @@ html:has(dialog[open]) {
     display: block;
   }
 
-  .inner-page .products {
+  .inner-page > .products {
     margin-top: 32px;
+  }
+
+  .product-group {
+    margin-top: 40px;
   }
 
   .product-card .stamp {

@@ -17,6 +17,7 @@ export type Product = {
   title: string;
   slug: string;
   status: "available" | "soldOut" | "comingSoon";
+  category: string | null;
   description: string | null;
   featured: boolean | null;
   photo: SanityPhoto;
@@ -48,6 +49,21 @@ export function useStore() {
 export function sampleProducts(products: Product[]) {
   const featured = products.filter((product) => product.featured);
   return (featured.length ? featured : products).slice(0, SAMPLE_SIZE);
+}
+
+// Grupos da página da loja, na ordem em que as categorias aparecem na lista do painel.
+// Produto sem categoria vai para "Outros", sempre no fim.
+const NO_CATEGORY = "Outros";
+
+export function productGroups(products: Product[]) {
+  const groups = new Map<string, Product[]>();
+  for (const product of products) {
+    const name = product.category?.trim() || NO_CATEGORY;
+    groups.set(name, [...(groups.get(name) ?? []), product]);
+  }
+  return [...groups]
+    .map(([name, items]) => ({ name, items }))
+    .sort((a, b) => Number(a.name === NO_CATEGORY) - Number(b.name === NO_CATEGORY));
 }
 
 // Esgotado: marcado no painel ou com todas as variações esgotadas.

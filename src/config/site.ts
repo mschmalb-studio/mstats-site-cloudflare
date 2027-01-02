@@ -12,11 +12,6 @@ export const SANITY_DATASET = "production";
 // As outras fontes são escolhidas no painel, em "Identidade Visual".
 export const DISPLAY_FONT = "Anton";
 
-// ---- Studio ----
-// Nome do studio onde o artista atende: aparece acima do endereço e é o que o mapa procura.
-// Deixe "" para mostrar só o endereço.
-export const STUDIO_NAME: string = "LASTRO Tattoo Studio";
-
 // ---- WhatsApp ----
 // Mensagem que já vem escrita quando a pessoa toca em "Peça um orçamento".
 // O número vem do painel, em "Dados da Empresa".
