@@ -864,16 +864,15 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px 40px;
+  gap: 24px 32px;
   margin-top: 72px;
   padding-top: 32px;
   border-top: 1px solid var(--color-primary);
 }
 
 .album-end h2 {
-  font-size: 20px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 400;
   line-height: 1.35;
 }
 
