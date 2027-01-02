@@ -25,3 +25,8 @@ export function paragraphs(text: string | null | undefined) {
     .map((paragraph) => paragraph.trim())
     .filter(Boolean);
 }
+
+// Linha curta terminada em dois-pontos (ex.: "Valores e formas de pagamento:").
+export function isSubtitle(paragraph: string) {
+  return paragraph.length <= 60 && !paragraph.includes("\n") && paragraph.endsWith(":");
+}

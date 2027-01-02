@@ -9,7 +9,9 @@ import { WorkViewer } from "@/components/WorkViewer";
 import { SITE_NAME, SITE_URL } from "@/config/site";
 import { paragraphs } from "@/hooks/useAbout";
 import { albumQueryOptions } from "@/hooks/useAlbums";
+import { useSite } from "@/hooks/useSite";
 import { photoSrcSet, photoUrl } from "@/lib/image";
+import { whatsappUrl } from "@/lib/links";
 
 export const Route = createFileRoute("/trabalhos/$slug")({
   validateSearch: ({ trabalho }: { trabalho?: unknown }): { trabalho?: string } =>
@@ -36,6 +38,7 @@ function AlbumPage() {
   const navigate = Route.useNavigate();
   const router = useRouter();
   const openedHere = useRef(false);
+  const whatsapp = whatsappUrl(useSite()?.phone);
   const { data: album } = useSuspenseQuery(albumQueryOptions(slug));
   if (!album) return null;
 
@@ -74,6 +77,14 @@ function AlbumPage() {
           </Link>
         ))}
       </div>
+      {whatsapp && (
+        <section className="album-end">
+          <h2 className="section-title">Tem uma ideia em mente?</h2>
+          <a className="button button-accent" href={whatsapp} target="_blank" rel="noreferrer">
+            Peça um orçamento
+          </a>
+        </section>
+      )}
       {album.works.some((work) => work.slug === trabalho) && trabalho && (
         <WorkViewer
           works={album.works}

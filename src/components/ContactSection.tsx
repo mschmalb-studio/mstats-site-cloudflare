@@ -1,6 +1,7 @@
 // CONTATO: foto de ponta a ponta, texto do orçamento, botão do WhatsApp
 // e a janela "Atendimento e valores".
 import { useRef } from "react";
+import { PanelText } from "@/components/PanelText";
 import { paragraphs } from "@/hooks/useAbout";
 import { useContact } from "@/hooks/useContact";
 import { useSite } from "@/hooks/useSite";
@@ -13,7 +14,6 @@ export function ContactSection() {
   const details = useRef<HTMLDialogElement>(null);
 
   const text = paragraphs(contact?.text);
-  const detailsText = paragraphs(contact?.details);
   const photo = contact?.photo?.asset ? contact.photo : null;
   if (!text.length && !whatsapp) return null;
 
@@ -53,7 +53,7 @@ export function ContactSection() {
         ))}
         <div className="contact-actions">
           {whatsappButton}
-          {detailsText.length > 0 && (
+          {contact?.details?.trim() && (
             <button
               type="button"
               className="text-button"
@@ -91,9 +91,7 @@ export function ContactSection() {
               </svg>
             </button>
           </div>
-          {detailsText.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+          <PanelText text={contact?.details} />
           <div className="sheet-foot">{whatsappButton}</div>
         </div>
       </dialog>

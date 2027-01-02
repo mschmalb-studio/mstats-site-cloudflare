@@ -1,11 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { paragraphs } from "@/hooks/useAbout";
+import { isSubtitle, paragraphs } from "@/hooks/useAbout";
 import { photoUrl } from "@/lib/image";
 
 describe("sobre", () => {
   it("separa a bio em parágrafos e ignora espaços sobrando", () => {
     expect(paragraphs("Um.\n\nDois.\n \nTrês.\n")).toEqual(["Um.", "Dois.", "Três."]);
     expect(paragraphs(null)).toEqual([]);
+  });
+
+  it("trata como subtítulo só uma linha curta terminada em dois-pontos", () => {
+    expect(isSubtitle("Valores e formas de pagamento:")).toBe(true);
+    expect(isSubtitle("Pagamento via Pix ou cartão.")).toBe(false);
+    expect(isSubtitle("R$ 500 - Flashes\nObservação:")).toBe(false);
   });
 
   it("recorta a foto em volta do ponto de foco marcado no painel", () => {

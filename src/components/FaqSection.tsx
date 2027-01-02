@@ -1,6 +1,6 @@
 // FAQ: sanfona de perguntas. O <details> do navegador já abre, fecha e funciona no teclado.
+import { PanelText } from "@/components/PanelText";
 import { WHATSAPP_QUESTION } from "@/config/site";
-import { paragraphs } from "@/hooks/useAbout";
 import { useFaq } from "@/hooks/useFaq";
 import { useSite } from "@/hooks/useSite";
 import { whatsappUrl } from "@/lib/links";
@@ -19,9 +19,7 @@ export function FaqSection() {
             <details key={_id} className="faq-item">
               <summary>{question}</summary>
               <div className="faq-answer">
-                {paragraphs(answer).map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
+                <PanelText text={answer} />
               </div>
             </details>
           ))}

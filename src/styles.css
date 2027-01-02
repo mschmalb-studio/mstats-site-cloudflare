@@ -109,6 +109,22 @@
 }
 
 /* ---- Peças usadas em mais de uma seção ---- */
+/* Textos do painel: subtítulo e links */
+.panel-subtitle {
+  font-size: 1.125em;
+  font-weight: 600;
+}
+
+:is(.faq-answer, .sheet-content) p a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+:is(.faq-answer, .sheet-content) p a:hover {
+  color: var(--color-accent);
+}
+
 .section {
   --section-space: 120px;
   padding: var(--section-space) var(--side);
@@ -836,6 +852,33 @@ main {
 
   .works {
     margin: 32px calc(12px - var(--side)) 0;
+  }
+}
+
+/* Fim do álbum: convite para o orçamento */
+.album-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin-top: 72px;
+  padding-top: 32px;
+  border-top: 1px solid var(--color-primary);
+}
+
+.album-end .section-title {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .album-end {
+    margin-top: 48px;
+    padding-top: 24px;
+  }
+
+  .album-end .button {
+    width: 100%;
   }
 }
 
