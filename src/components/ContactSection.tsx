@@ -24,7 +24,7 @@ export function ContactSection() {
   );
 
   return (
-    <section id="contato" className="contact">
+    <section className="contact">
       {photo && (
         <div className="contact-photo grain">
           <picture>
@@ -45,6 +45,8 @@ export function ContactSection() {
       )}
 
       <div className="contact-box">
+        {/* Ponto de chegada do menu. No celular, alinha o fim da seção com o fim da tela. */}
+        <span id="contato" className="contact-target" aria-hidden="true" />
         <h2 className="section-title">Peça seu orçamento</h2>
         {text.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
@@ -92,7 +94,7 @@ export function ContactSection() {
           {detailsText.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-          {whatsappButton}
+          <div className="sheet-foot">{whatsappButton}</div>
         </div>
       </dialog>
     </section>

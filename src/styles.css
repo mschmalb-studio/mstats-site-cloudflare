@@ -130,6 +130,22 @@
   letter-spacing: -0.025em;
 }
 
+/* No celular, quem vem do menu chega com o topo de cada bloco encostado no header,
+   sem o respiro vazio de cima. (O contato tem regra própria.) */
+@media (max-width: 760px) {
+  .about {
+    scroll-margin-top: -48px; /* o texto fica a 24px do header */
+  }
+
+  .section-joined {
+    scroll-margin-top: -1px; /* a linha da seção se junta com a do header */
+  }
+
+  .location {
+    scroll-margin-top: -72px; /* a foto encosta no header */
+  }
+}
+
 /* Granulado por cima de fotos e vídeos */
 .grain::before {
   content: "";
@@ -879,12 +895,13 @@ html:has(dialog[open]) {
 
 /* ---- Contato ---- */
 .contact {
+  --contact-height: min(calc(100svh - var(--header-height)), 900px);
   position: relative;
   isolation: isolate;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
-  min-height: min(calc(100svh - var(--header-height)), 900px);
+  min-height: var(--contact-height);
   padding: var(--side);
   background: var(--color-primary);
 }
@@ -903,7 +920,15 @@ html:has(dialog[open]) {
 }
 
 /* Papel translúcido: a foto aparece de leve por trás do texto. */
+.contact-target {
+  position: absolute;
+  bottom: calc(-1 * var(--side));
+  height: max(100% + 2 * var(--side), var(--contact-height)); /* a seção inteira */
+  pointer-events: none;
+}
+
 .contact-box {
+  position: relative;
   width: 520px;
   max-width: 100%;
   padding: 40px;
@@ -954,6 +979,15 @@ html:has(dialog[open]) {
 
   .contact-box {
     width: 100%;
+  }
+
+  /* Altura da tela, sem o header: assim, o que fica cortado é só a foto.
+     Nunca menor que o bloco de texto, nem maior que a seção inteira. */
+  .contact-target {
+    height: min(
+      max(100dvh - var(--header-height), 100% + 2 * var(--side)),
+      100% + min(100vw, 640px) - 72px + var(--side)
+    );
   }
 }
 
@@ -1018,7 +1052,7 @@ html:has(dialog[open]) {
   stroke-width: 2;
 }
 
-.sheet .button {
+.sheet-foot {
   margin-top: 32px;
 }
 
@@ -1030,11 +1064,26 @@ html:has(dialog[open]) {
   }
 
   .sheet-content {
-    padding: 0 var(--side) 32px;
+    padding: 0 var(--side);
+  }
+
+  /* O botão fica sempre à vista, no pé da tela; o texto rola por trás dele. */
+  .sheet-foot {
+    position: sticky;
+    bottom: 0;
+    margin-top: 8px;
+    padding-block: 12px max(16px, env(safe-area-inset-bottom));
+    background: var(--color-secondary);
   }
 
   .sheet-head {
     padding-block: 14px;
+  }
+
+  /* Título em uma linha só, em qualquer celular. */
+  .sheet .section-title {
+    font-size: min(32px, 6.7vw);
+    white-space: nowrap;
   }
 
   .sheet .button {
@@ -1050,14 +1099,25 @@ html:has(dialog[open]) {
 }
 
 /* ---- Localização ---- */
+/* No computador: título, mapa e endereço na esquerda; foto na direita. */
 .location {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 40px;
+  grid-template:
+    "title photo" auto
+    "map photo" minmax(320px, 1fr)
+    "info photo" auto
+    / minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: 40px;
+}
+
+.location .section-title {
+  grid-area: title;
+  margin-bottom: 24px;
 }
 
 .location-photo {
   position: relative;
+  grid-area: photo;
   aspect-ratio: 4 / 5;
   background: var(--color-primary);
 }
@@ -1069,25 +1129,26 @@ html:has(dialog[open]) {
   filter: grayscale(1);
 }
 
-.location-info {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  line-height: 1.55;
-}
-
-/* O mapa preenche a altura que sobra ao lado da foto. */
 .location-map {
-  flex: 1;
+  grid-area: map;
   width: 100%;
-  min-height: 320px;
+  height: 100%;
   border: 0;
   background: color-mix(in srgb, var(--color-primary) 12%, var(--color-secondary));
   filter: grayscale(1);
 }
 
-.location-info .section-title {
-  margin-bottom: 16px;
+.location-info {
+  grid-area: info;
+  margin-top: 24px;
+  line-height: 1.55;
+}
+
+.location-info h3 {
+  margin-bottom: 4px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .location-info address {
@@ -1103,25 +1164,28 @@ html:has(dialog[open]) {
   margin-top: 12px;
 }
 
-@media (max-width: 760px) {
+/* No tablet e no celular, tudo em uma coluna: foto de ponta a ponta, endereço e mapa. */
+@media (max-width: 1023px) {
   .location {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    grid-template:
+      "photo" auto
+      "title" auto
+      "info" auto
+      "map" 320px
+      / minmax(0, 1fr);
   }
 
-  /* De ponta a ponta, como a foto da seção Sobre */
   .location-photo {
     aspect-ratio: 16 / 9;
-    margin-inline: calc(-1 * var(--side));
+    margin: 0 calc(-1 * var(--side)) 32px;
   }
 
-  /* No celular o endereço vem antes do mapa. */
+  .location .section-title {
+    margin-bottom: 16px;
+  }
+
   .location-info {
-    flex-direction: column-reverse;
-  }
-
-  .location-map {
-    flex: none;
+    margin: 0 0 32px;
   }
 }
 
