@@ -4,6 +4,8 @@
 export const BRAND_QUERY = `*[_type == "brandSettings"][0]{
   "favicon": favicon.asset->url,
   "icon": iconMain.asset->url,
+  "iconLight": iconSecondary.asset->url,
+  "logoLight": logoSecondary.asset->url,
   "colorPrimary": colorPrimary.hex,
   "colorSecondary": colorSecondary.hex,
   "colorAccent": colorAccent.hex,
@@ -87,8 +89,10 @@ export const CONTACT_QUERY = `{
   "photo": *[_type == "supportAsset" && title == "MS_Bancada"][0].imageAsset{ asset, crop, hotspot }
 }`;
 
-// Menu "Dados da Empresa" do painel: endereço, horário e foto do ambiente.
+// Menu "Dados da Empresa" do painel: endereço, horário, redes e foto do ambiente.
 export const STUDIO_QUERY = `*[_type == "companySettings"][0]{
+  "name": legalName,
+  instagram,
   address,
   "city": cityStateZip,
   "hours": openingHours,

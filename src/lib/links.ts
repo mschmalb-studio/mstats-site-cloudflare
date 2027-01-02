@@ -33,3 +33,17 @@ export function menuItems(site: SiteSettings | null) {
 export function mapEmbedUrl(address: string) {
   return `https://www.google.com/maps?q=${encodeURIComponent(address)}&hl=pt-BR&z=16&output=embed`;
 }
+
+// Telefone no formato que as pessoas leem: "+55 11 98398-9616" vira "(11) 98398-9616".
+export function phoneLabel(phone: string) {
+  const local = phone.replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
+  const parts = /^(\d{2})(\d{4,5})(\d{4})$/.exec(local);
+  const foreign = phone.trim().startsWith("+") && !phone.trim().startsWith("+55");
+  return parts && !foreign ? `(${parts[1]}) ${parts[2]}-${parts[3]}` : phone;
+}
+
+// Nome do perfil a partir do link: "https://www.instagram.com/_mstats" vira "@_mstats".
+export function instagramHandle(url: string) {
+  const handle = /instagram\.com\/([\w.]+)/i.exec(url)?.[1];
+  return handle ? `@${handle}` : "Instagram";
+}

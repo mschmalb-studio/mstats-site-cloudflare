@@ -12,7 +12,6 @@ import { albumsQueryOptions } from "@/hooks/useAlbums";
 import { contactQueryOptions } from "@/hooks/useContact";
 import { faqQueryOptions } from "@/hooks/useFaq";
 import { heroLines, homeQueryOptions, useHome } from "@/hooks/useHome";
-import { studioQueryOptions } from "@/hooks/useStudio";
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
@@ -21,7 +20,6 @@ export const Route = createFileRoute("/")({
       context.queryClient.ensureQueryData(aboutQueryOptions),
       context.queryClient.ensureQueryData(albumsQueryOptions),
       context.queryClient.ensureQueryData(contactQueryOptions),
-      context.queryClient.ensureQueryData(studioQueryOptions),
       context.queryClient.ensureQueryData(faqQueryOptions),
     ]);
     return { home: home.data, about: about.data };

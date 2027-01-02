@@ -1275,6 +1275,99 @@ html:has(dialog[open]) {
   }
 }
 
+/* ---- Rodapé ---- */
+.footer {
+  position: relative;
+  overflow: hidden;
+  padding: 72px var(--side) 32px;
+  background: var(--color-primary);
+  color: var(--color-secondary);
+}
+
+.footer :focus-visible {
+  outline-color: var(--color-secondary);
+}
+
+/* Caveira grande ao fundo, saindo pela borda */
+.footer-skull {
+  position: absolute;
+  top: -120px;
+  right: -160px;
+  width: 900px;
+  max-width: none;
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+/* O arquivo do logo tem uma sobra transparente em volta; as margens negativas compensam. */
+.footer-logo {
+  position: relative;
+  width: 320px;
+  margin: -32px 0 -32px -12px;
+}
+
+.footer-info {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 340px));
+  gap: 40px 56px;
+  margin-top: 64px;
+  line-height: 1.55;
+}
+
+.footer-info dt {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.footer-info span {
+  display: block;
+}
+
+.footer-info a {
+  display: inline-block;
+  min-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.footer-info a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.footer-end {
+  position: relative;
+  margin-top: 72px;
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .footer {
+    padding-block: 56px 28px;
+  }
+
+  .footer-skull {
+    top: 150px;
+    right: -150px;
+    width: 470px;
+    opacity: 0.15;
+  }
+
+  .footer-logo {
+    width: 280px;
+  }
+
+  .footer-info {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 48px;
+  }
+
+  .footer-end {
+    margin-top: 56px;
+  }
+}
+
 /* ---- Avisos (página não encontrada, sem conexão) ---- */
 .page {
   min-height: 100svh;

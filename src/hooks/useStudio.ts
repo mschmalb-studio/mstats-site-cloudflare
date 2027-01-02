@@ -4,6 +4,8 @@ import { panelQueryOptions } from "@/lib/panel";
 import { STUDIO_QUERY } from "@/lib/queries";
 
 export type Studio = {
+  name: string | null;
+  instagram: string | null;
   address: string | null;
   city: string | null;
   hours: string | null;
@@ -11,7 +13,8 @@ export type Studio = {
   photo: SanityPhoto | null;
 };
 
-// Busca endereço, horário e foto do studio. Se falhar, a seção só não aparece.
+// Busca os dados do studio, usados na Localização e no rodapé.
+// Se falhar, a seção só não aparece.
 export const studioQueryOptions = panelQueryOptions<Studio>("studio", STUDIO_QUERY);
 
 export function useStudio() {

@@ -4,6 +4,8 @@ import { DISPLAY_FONT } from "@/config/site";
 export type BrandSettings = {
   favicon: string | null;
   icon: string | null;
+  iconLight: string | null;
+  logoLight: string | null;
   colorPrimary: string | null;
   colorSecondary: string | null;
   colorAccent: string | null;
@@ -58,6 +60,8 @@ export function resolveBrand(data: BrandSettings | null) {
   return {
     favicon: data?.favicon ?? null,
     icon: safeImage(data?.icon),
+    iconLight: safeImage(data?.iconLight), // versões para fundo escuro
+    logoLight: safeImage(data?.logoLight),
     colorPrimary: safeColor(data?.colorPrimary, BRAND_DEFAULTS.colorPrimary),
     colorSecondary: safeColor(data?.colorSecondary, BRAND_DEFAULTS.colorSecondary),
     colorAccent: safeColor(data?.colorAccent, BRAND_DEFAULTS.colorAccent),

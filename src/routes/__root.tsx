@@ -2,10 +2,12 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HeadContent, Outlet, Scripts, createRootRouteWithContext } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { DISPLAY_FONT, SITE_PUBLISHED, UMAMI_DOMAINS, UMAMI_WEBSITE_ID } from "@/config/site";
 import { brandQueryOptions } from "@/hooks/useBrand";
 import { siteQueryOptions } from "@/hooks/useSite";
+import { studioQueryOptions } from "@/hooks/useStudio";
 import { brandCssText, googleFontsUrl, resolveBrand } from "@/lib/brand";
 import appCss from "../styles.css?url";
 
@@ -15,6 +17,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     const [brand] = await Promise.all([
       context.queryClient.ensureQueryData(brandQueryOptions),
       context.queryClient.ensureQueryData(siteQueryOptions),
+      context.queryClient.ensureQueryData(studioQueryOptions),
     ]);
     return brand;
   },
@@ -79,12 +82,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const { icon } = resolveBrand(Route.useLoaderData()?.data ?? null);
+  const { icon, iconLight, logoLight } = resolveBrand(Route.useLoaderData()?.data ?? null);
   return (
     <QueryClientProvider client={queryClient}>
       <Header icon={icon} />
       {/* O <Outlet /> é o lugar onde cada página aparece. */}
       <Outlet />
+      <Footer logo={logoLight} icon={iconLight} />
     </QueryClientProvider>
   );
 }

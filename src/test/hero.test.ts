@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { heroLines, heroMessage, type HomeSettings } from "@/hooks/useHome";
-import { mapEmbedUrl, menuItems, storeLink, whatsappUrl } from "@/lib/links";
+import {
+  instagramHandle,
+  mapEmbedUrl,
+  menuItems,
+  phoneLabel,
+  storeLink,
+  whatsappUrl,
+} from "@/lib/links";
 
 describe("abertura", () => {
   const home = {
@@ -38,5 +45,11 @@ describe("links", () => {
   it("monta o mapa a partir do endereço do painel", () => {
     const url = new URL(mapEmbedUrl("Rua Marquês de Itu, 408 - Vila Buarque"));
     expect(url.searchParams.get("q")).toBe("Rua Marquês de Itu, 408 - Vila Buarque");
+  });
+
+  it("escreve o telefone e o Instagram do jeito que as pessoas leem", () => {
+    expect(phoneLabel("+55 11 98398-9616")).toBe("(11) 98398-9616");
+    expect(phoneLabel("+1 206 555 0100")).toBe("+1 206 555 0100");
+    expect(instagramHandle("https://www.instagram.com/_mstats?igsh=abc")).toBe("@_mstats");
   });
 });
