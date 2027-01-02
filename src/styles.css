@@ -252,8 +252,28 @@
   transform: none;
 }
 
+/* A saída espelha a entrada: a caveira desce e some enquanto o fundo claro se desfaz. */
 @media (prefers-reduced-motion: no-preference) {
+  .header {
+    transition:
+      background-color 0.55s ease-in-out,
+      border-color 0.55s ease-in-out,
+      color 0.55s ease-in-out;
+  }
+
+  /* Na entrada, o fundo aparece na hora, para o nome não passar por trás do menu. */
+  .header.is-on-paper {
+    transition: none;
+  }
+
   .header-brand {
+    transition:
+      transform 0.55s ease-in-out,
+      opacity 0.55s ease-in-out,
+      visibility 0.55s; /* só se esconde de vez quando o movimento termina */
+  }
+
+  .is-on-paper .header-brand {
     transition:
       transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
       opacity 0.3s;
