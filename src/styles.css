@@ -243,7 +243,7 @@
   height: 44px;
   visibility: hidden;
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(-28px); /* por onde ela sai: para cima */
 }
 
 .is-on-paper .header-brand {
@@ -252,7 +252,7 @@
   transform: none;
 }
 
-/* A saída espelha a entrada: a caveira desce e some enquanto o fundo claro se desfaz. */
+/* A caveira entra subindo e sai subindo: some por cima enquanto o fundo claro se desfaz. */
 @media (prefers-reduced-motion: no-preference) {
   .header {
     transition:
@@ -274,9 +274,22 @@
   }
 
   .is-on-paper .header-brand {
-    transition:
-      transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
-      opacity 0.3s;
+    animation:
+      brand-rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+      brand-show 0.3s;
+    transition: none;
+  }
+
+  @keyframes brand-rise {
+    from {
+      transform: translateY(28px);
+    }
+  }
+
+  @keyframes brand-show {
+    from {
+      opacity: 0;
+    }
   }
 }
 
