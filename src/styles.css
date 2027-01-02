@@ -100,12 +100,13 @@
 
 /* ---- Peças usadas em mais de uma seção ---- */
 .section {
-  padding: 120px var(--side);
+  --section-space: 120px;
+  padding: var(--section-space) var(--side);
 }
 
 @media (max-width: 760px) {
   .section {
-    padding-block: 72px;
+    --section-space: 72px;
   }
 }
 
@@ -139,10 +140,6 @@
 
   .section-joined {
     scroll-margin-top: -1px; /* a linha da seção se junta com a do header */
-  }
-
-  .location {
-    scroll-margin-top: -72px; /* a foto encosta no header */
   }
 }
 
@@ -1101,6 +1098,7 @@ html:has(dialog[open]) {
 /* ---- Localização ---- */
 /* No computador: título em cima; mapa e endereço na esquerda, foto na direita. */
 .location {
+  scroll-margin-top: -64px; /* vindo do menu, o título para na altura do de Trabalhos */
   display: grid;
   grid-template:
     "title title" auto
@@ -1166,6 +1164,7 @@ html:has(dialog[open]) {
 /* No tablet e no celular, tudo em uma coluna: foto de ponta a ponta, endereço e mapa. */
 @media (max-width: 1023px) {
   .location {
+    scroll-margin-top: calc(-1 * var(--section-space)); /* a foto encosta no header */
     grid-template:
       "photo" auto
       "title" auto
