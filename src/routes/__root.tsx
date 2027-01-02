@@ -1,6 +1,12 @@
 // ESTRUTURA GERAL: o que vale para todas as páginas (cores, fontes, ícone, idioma).
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { HeadContent, Outlet, Scripts, createRootRouteWithContext } from "@tanstack/react-router";
+import {
+  HeadContent,
+  Outlet,
+  Scripts,
+  createRootRouteWithContext,
+  useMatch,
+} from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -90,12 +96,14 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const { icon, iconLight } = resolveBrand(Route.useLoaderData()?.data ?? null);
+  // O álbum funciona como uma janela: termina no convite, sem rodapé.
+  const album = useMatch({ from: "/trabalhos/$slug", shouldThrow: false });
   return (
     <QueryClientProvider client={queryClient}>
       <Header icon={icon} />
       {/* O <Outlet /> é o lugar onde cada página aparece. */}
       <Outlet />
-      <Footer icon={iconLight} />
+      {!album && <Footer icon={iconLight} />}
     </QueryClientProvider>
   );
 }

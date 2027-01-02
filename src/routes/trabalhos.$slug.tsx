@@ -50,7 +50,7 @@ function AlbumPage() {
   };
 
   return (
-    <main className="inner-page">
+    <main className="inner-page album-page">
       <PageHead title={album.name} backTo="/#trabalhos" />
       {paragraphs(album.text).map((text) => (
         <p key={text} className="inner-text">
@@ -79,9 +79,9 @@ function AlbumPage() {
       </div>
       {whatsapp && (
         <section className="album-end">
-          <h2 className="section-title">Tem uma ideia em mente?</h2>
+          <h2>Vamos falar sobre a sua ideia?</h2>
           <a className="button button-accent" href={whatsapp} target="_blank" rel="noreferrer">
-            Peça um orçamento
+            Me mande uma mensagem
           </a>
         </section>
       )}

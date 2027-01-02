@@ -855,7 +855,11 @@ main {
   }
 }
 
-/* Fim do álbum: convite para o orçamento */
+/* Fim do álbum: convite para conversar. É o fim da página, sem rodapé. */
+.album-page {
+  padding-bottom: 56px;
+}
+
 .album-end {
   display: flex;
   flex-wrap: wrap;
@@ -867,13 +871,20 @@ main {
   border-top: 1px solid var(--color-primary);
 }
 
-.album-end .section-title {
-  margin: 0;
+.album-end h2 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 @media (max-width: 760px) {
+  .album-page {
+    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  }
+
   .album-end {
-    margin-top: 48px;
+    gap: 16px;
+    margin-top: 32px;
     padding-top: 24px;
   }
 
