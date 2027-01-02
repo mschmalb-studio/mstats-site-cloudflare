@@ -1,4 +1,5 @@
 // ABERTURA (hero): vídeo em preto e branco de ponta a ponta, mensagem no meio, nome e botões embaixo.
+import { Link } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 import { HeroVideo } from "@/components/HeroVideo";
 import { heroLines, heroMessage, type HomeSettings } from "@/hooks/useHome";
@@ -42,9 +43,9 @@ export function Hero({ home }: { home: HomeSettings }) {
               </a>
             )}
             {site?.storeOpen && (
-              <a className="button button-paper" href="/loja">
+              <Link className="button button-paper" to="/loja">
                 {home.ctaSecondaryText?.trim() || "Visite minha loja"}
-              </a>
+              </Link>
             )}
           </div>
         </div>

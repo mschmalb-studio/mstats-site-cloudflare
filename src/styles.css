@@ -22,13 +22,14 @@
   --hero-shade: 86%; /* escuro atrás do nome: menos = vídeo mais claro */
   --grain: 0.09; /* granulado do vídeo e das fotos: 0 = sem granulado */
   --contact-box: 88%; /* papel do bloco de contato: menos = mais transparente */
-  --header-height: 72px;
+  --safe-top: env(safe-area-inset-top, 0px); /* faixa do relógio, no iPhone */
+  --header-height: calc(72px + var(--safe-top));
   --side: 56px; /* respiro nas laterais do site */
 }
 
 @media (max-width: 760px) {
   :root {
-    --side: 20px;
+    --side: max(20px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   }
 }
 
@@ -207,9 +208,19 @@
   align-items: center;
   justify-content: space-between;
   height: var(--header-height);
-  padding-inline: var(--side);
+  padding: var(--safe-top) var(--side) 0;
   border-bottom: 1px solid transparent;
   color: var(--color-secondary);
+}
+
+/* Sobre a abertura, só os itens do menu recebem o toque. É também o que faz a Safari
+   ignorar o header transparente na hora de escolher a cor atrás do relógio. */
+.header:not(.is-on-paper) {
+  pointer-events: none;
+}
+
+.header > * {
+  pointer-events: auto;
 }
 
 .header.is-on-paper {
@@ -329,7 +340,8 @@ html:has(dialog[open]) {
 
 /* Enquanto a abertura está na tela, o fundo da página fica escuro: no celular, é ele que
    aparece atrás das barras do navegador. As seções continuam sobre o papel. */
-body:has(.hero):has(.header:not(.is-on-paper)) {
+html:has(.hero):has(.header:not(.is-on-paper)),
+html:has(.hero):has(.header:not(.is-on-paper)) body {
   background: var(--color-primary);
 }
 
@@ -379,6 +391,22 @@ main {
     color-mix(in srgb, var(--color-primary) 10%, transparent) 66%,
     color-mix(in srgb, var(--color-primary) 50%, transparent) 100%
   );
+}
+
+/* No celular, o vídeo termina em cima e embaixo na mesma cor que o navegador usa atrás do
+   relógio e da barra de endereço: a tela parece uma coisa só, sem emenda. */
+@media (max-width: 1023px) {
+  .hero-media::after {
+    background: linear-gradient(
+      to top,
+      var(--color-primary) 0,
+      color-mix(in srgb, var(--color-primary) var(--hero-shade), transparent) 48px,
+      color-mix(in srgb, var(--color-primary) 50%, transparent) 34%,
+      color-mix(in srgb, var(--color-primary) 10%, transparent) 66%,
+      color-mix(in srgb, var(--color-primary) 45%, transparent) calc(100% - 96px),
+      var(--color-primary) 100%
+    );
+  }
 }
 
 /* Nome no canto inferior esquerdo e mensagem um pouco acima do meio, longe do nome.
@@ -1233,11 +1261,17 @@ main {
   place-content: safe center;
 }
 
-.product-viewer .viewer-close {
+.product-viewer:focus {
+  outline: none;
+}
+
+.product-bar {
   position: fixed;
-  grid-area: auto;
   top: 12px;
   right: calc(var(--side) - 8px);
+}
+
+.product-viewer .viewer-close {
   margin: 0;
 }
 
@@ -1373,14 +1407,13 @@ main {
     display: block;
   }
 
-  .product-viewer .viewer-close {
+  .product-bar {
     position: sticky;
     z-index: 1;
     top: 0;
-    width: 100%;
-    height: 56px;
-    padding-right: 12px;
-    justify-items: end;
+    display: flex;
+    justify-content: flex-end;
+    padding: calc(6px + var(--safe-top)) 12px 6px;
     background: var(--color-primary);
   }
 

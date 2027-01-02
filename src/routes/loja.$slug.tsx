@@ -41,6 +41,7 @@ function ProductViewer() {
   useLayoutEffect(() => {
     const element = dialog.current;
     element?.showModal();
+    element?.focus(); // o teclado começa na janela, sem contorno em volta do X
     return () => element?.close();
   }, []);
 
@@ -60,6 +61,7 @@ function ProductViewer() {
     <dialog
       ref={dialog}
       className="product-viewer"
+      tabIndex={-1}
       aria-labelledby="produto"
       onCancel={(event) => {
         event.preventDefault(); // Esc: quem fecha é o endereço da página
@@ -69,11 +71,13 @@ function ProductViewer() {
         if (event.target === event.currentTarget) close(); // toque fora do produto
       }}
     >
-      <button type="button" className="viewer-close" aria-label="Fechar" onClick={close}>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 4l16 16M20 4L4 20" />
-        </svg>
-      </button>
+      <div className="product-bar">
+        <button type="button" className="viewer-close" aria-label="Fechar" onClick={close}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4l16 16M20 4L4 20" />
+          </svg>
+        </button>
+      </div>
       <div className="product-view">
         <div className="product-photos">
           <img

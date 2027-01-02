@@ -32,7 +32,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     return {
       meta: [
         { charSet: "utf-8" },
-        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
         // Cor da barra do navegador no celular: escura sobre a abertura, papel no resto.
         // (Depois de carregada a página, quem cuida dela é o Header.)
         {
