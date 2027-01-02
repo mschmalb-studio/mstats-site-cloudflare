@@ -3,11 +3,11 @@ import { WHATSAPP_MESSAGE } from "@/config/site";
 import type { SiteSettings } from "@/hooks/useSite";
 
 // Monta o link do WhatsApp com a mensagem pronta, a partir do telefone do painel.
-export function whatsappUrl(phone: string | null | undefined) {
+export function whatsappUrl(phone: string | null | undefined, message = WHATSAPP_MESSAGE) {
   const digits = phone?.replace(/\D/g, "") ?? "";
   if (digits.length < 10) return null;
   const number = digits.length <= 11 ? `55${digits}` : digits; // sem código do país: Brasil
-  return `https://wa.me/${number}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
 // A loja só existe para o site com a chave "Mostrar loja" ligada e o link preenchido.
@@ -24,6 +24,7 @@ export function menuItems(site: SiteSettings | null) {
     { label: "Trabalhos", href: "/#trabalhos" },
     { label: "Contato", href: "/#contato" },
     ...(store ? [{ label: "Loja", href: store }] : []),
+    { label: "Localização", href: "/#localizacao" },
     { label: "FAQ", href: "/#faq" },
   ];
 }

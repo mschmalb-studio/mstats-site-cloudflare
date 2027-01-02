@@ -21,6 +21,8 @@ export const STUDIO_NAME: string = "LASTRO Tattoo Studio";
 // Mensagem que já vem escrita quando a pessoa toca em "Peça um orçamento".
 // O número vem do painel, em "Dados da Empresa".
 export const WHATSAPP_MESSAGE = "Olá Marcelo, vim pelo seu site. Gostaria de pedir um orçamento.";
+// Mensagem do link "Entre em contato", no fim do FAQ.
+export const WHATSAPP_QUESTION = "Olá Marcelo, vim pelo seu site e tenho uma dúvida.";
 
 // ---- Google ----
 // false = o site pede aos buscadores para não aparecer nas buscas (em construção).

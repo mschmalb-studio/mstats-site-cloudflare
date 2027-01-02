@@ -1,9 +1,13 @@
 // FAQ: sanfona de perguntas. O <details> do navegador já abre, fecha e funciona no teclado.
+import { WHATSAPP_QUESTION } from "@/config/site";
 import { paragraphs } from "@/hooks/useAbout";
 import { useFaq } from "@/hooks/useFaq";
+import { useSite } from "@/hooks/useSite";
+import { whatsappUrl } from "@/lib/links";
 
 export function FaqSection() {
   const questions = useFaq();
+  const whatsapp = whatsappUrl(useSite()?.phone, WHATSAPP_QUESTION);
   if (!questions.length) return null;
 
   return (
@@ -21,6 +25,14 @@ export function FaqSection() {
               </div>
             </details>
           ))}
+          {whatsapp && (
+            <p className="faq-end">
+              Tem alguma outra dúvida?{" "}
+              <a className="text-button" href={whatsapp} target="_blank" rel="noreferrer">
+                Entre em contato.
+              </a>
+            </p>
+          )}
         </div>
       </div>
     </section>

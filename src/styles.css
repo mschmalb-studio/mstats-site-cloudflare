@@ -1099,11 +1099,11 @@ html:has(dialog[open]) {
 }
 
 /* ---- Localização ---- */
-/* No computador: título, mapa e endereço na esquerda; foto na direita. */
+/* No computador: título em cima; mapa e endereço na esquerda, foto na direita. */
 .location {
   display: grid;
   grid-template:
-    "title photo" auto
+    "title title" auto
     "map photo" minmax(320px, 1fr)
     "info photo" auto
     / minmax(0, 7fr) minmax(0, 5fr);
@@ -1112,7 +1112,6 @@ html:has(dialog[open]) {
 
 .location .section-title {
   grid-area: title;
-  margin-bottom: 24px;
 }
 
 .location-photo {
@@ -1247,6 +1246,11 @@ html:has(dialog[open]) {
   padding: 0 42px 28px 0;
   line-height: 1.55;
   white-space: pre-line; /* respeita as quebras de linha do painel */
+}
+
+.faq-end {
+  padding-top: 24px;
+  font-size: 17px;
 }
 
 .faq-answer p + p {
