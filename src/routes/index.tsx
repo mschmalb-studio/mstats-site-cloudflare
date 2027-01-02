@@ -6,12 +6,14 @@ import { ContactSection } from "@/components/ContactSection";
 import { FaqSection } from "@/components/FaqSection";
 import { Hero } from "@/components/Hero";
 import { LocationSection } from "@/components/LocationSection";
+import { StoreSection } from "@/components/StoreSection";
 import { SITE_NAME, SITE_URL } from "@/config/site";
 import { aboutQueryOptions } from "@/hooks/useAbout";
 import { albumsQueryOptions } from "@/hooks/useAlbums";
 import { contactQueryOptions } from "@/hooks/useContact";
 import { faqQueryOptions } from "@/hooks/useFaq";
 import { heroLines, homeQueryOptions, useHome } from "@/hooks/useHome";
+import { storeQueryOptions } from "@/hooks/useStore";
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
@@ -21,6 +23,7 @@ export const Route = createFileRoute("/")({
       context.queryClient.ensureQueryData(albumsQueryOptions),
       context.queryClient.ensureQueryData(contactQueryOptions),
       context.queryClient.ensureQueryData(faqQueryOptions),
+      context.queryClient.ensureQueryData(storeQueryOptions),
     ]);
     return { home: home.data, about: about.data };
   },
@@ -65,6 +68,7 @@ function Index() {
       <AboutSection />
       <AlbumsSection />
       <ContactSection />
+      <StoreSection />
       <LocationSection />
       <FaqSection />
     </main>

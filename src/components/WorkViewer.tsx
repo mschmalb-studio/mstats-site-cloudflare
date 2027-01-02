@@ -2,8 +2,9 @@
 // Setas da tela: trocam de trabalho. Deslizar o dedo ou setas do teclado: trocam de foto
 // e, depois da última, seguem para o próximo trabalho.
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Thumbs } from "@/components/Thumbs";
 import { type Work, workPhotos } from "@/hooks/useAlbums";
-import { fullPhotoSrcSet, fullPhotoUrl, photoUrl } from "@/lib/image";
+import { fullPhotoSrcSet, fullPhotoUrl } from "@/lib/image";
 
 const SWIPE = 40; // quanto o dedo precisa andar, em pixels
 const PHOTO_SIZES = "(max-width: 760px) 100vw, 75vh"; // largura que a foto ocupa na tela
@@ -104,21 +105,7 @@ export function WorkViewer({ works, slug, onChange, onClose }: Props) {
         {work.title}, foto {photos.indexOf(photo) + 1} de {photos.length}
       </p>
 
-      {photos.length > 1 && (
-        <div className="viewer-thumbs">
-          {photos.map((item, index) => (
-            <button
-              key={item.asset?._ref}
-              type="button"
-              aria-label={`Ver foto ${index + 1}`}
-              aria-current={item === photo || undefined}
-              onClick={() => setPhotoIndex(index)}
-            >
-              <img src={photoUrl(item, 4 / 5, 180)} alt="" />
-            </button>
-          ))}
-        </div>
-      )}
+      <Thumbs photos={photos} current={photo} onSelect={setPhotoIndex} />
 
       {works.length > 1 && (
         <>

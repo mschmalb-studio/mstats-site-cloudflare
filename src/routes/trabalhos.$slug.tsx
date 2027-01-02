@@ -4,6 +4,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
 import { useRef } from "react";
+import { PageHead } from "@/components/PageHead";
 import { WorkViewer } from "@/components/WorkViewer";
 import { SITE_NAME, SITE_URL } from "@/config/site";
 import { paragraphs } from "@/hooks/useAbout";
@@ -46,19 +47,10 @@ function AlbumPage() {
   };
 
   return (
-    <main className="album-page">
-      <div className="album-head">
-        {/* No computador aparece o texto; no celular, o X ao lado do nome. */}
-        <a className="album-back" href="/#trabalhos">
-          <span>Todos os álbuns</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 4l16 16M20 4L4 20" />
-          </svg>
-        </a>
-        <h1>{album.name}</h1>
-      </div>
+    <main className="inner-page">
+      <PageHead title={album.name} backTo="/#trabalhos" backLabel="Todos os álbuns" />
       {paragraphs(album.text).map((text) => (
-        <p key={text} className="album-text">
+        <p key={text} className="inner-text">
           {text}
         </p>
       ))}

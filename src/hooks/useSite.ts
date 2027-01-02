@@ -4,7 +4,7 @@ import { SITE_QUERY } from "@/lib/queries";
 
 export type SiteSettings = {
   phone: string | null;
-  store: { showStore: boolean | null; storeUrl: string | null } | null;
+  storeOpen: boolean | null;
 };
 
 // Busca o que o menu e os botões usam. Se falhar, o site abre sem WhatsApp e sem loja.

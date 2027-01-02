@@ -10,20 +10,13 @@ export function whatsappUrl(phone: string | null | undefined, message = WHATSAPP
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
-// A loja só existe para o site com a chave "Mostrar loja" ligada e o link preenchido.
-// Quando a página da loja for criada, este link passa a apontar para ela.
-export function storeLink(site: SiteSettings | null) {
-  return site?.store?.showStore ? (site.store.storeUrl ?? null) : null;
-}
-
 // Itens do menu, na ordem em que aparecem.
 export function menuItems(site: SiteSettings | null) {
-  const store = storeLink(site);
   return [
     { label: "Sobre", href: "/#sobre" },
     { label: "Trabalhos", href: "/#trabalhos" },
     { label: "Contato", href: "/#contato" },
-    ...(store ? [{ label: "Loja", href: store }] : []),
+    ...(site?.storeOpen ? [{ label: "Loja", href: "/#loja" }] : []),
     { label: "Localização", href: "/#localizacao" },
     { label: "FAQ", href: "/#faq" },
   ];

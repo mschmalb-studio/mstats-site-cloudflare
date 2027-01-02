@@ -49,9 +49,13 @@ export const albumQueryOptions = (slug: string) =>
     staleTime: 60_000,
   });
 
-// Fotos do trabalho aberto: a capa primeiro e depois a galeria, sem repetir nenhuma.
+// Fotos de um trabalho ou produto: a capa primeiro e depois a galeria, sem repetir nenhuma.
 // Foto sem "Texto Alternativo" no painel usa o da capa.
-export function workPhotos({ photo, gallery, title }: Work): SanityPhoto[] {
+export function workPhotos({
+  photo,
+  gallery,
+  title,
+}: Pick<Work, "photo" | "gallery" | "title">): SanityPhoto[] {
   const seen = new Set<string | undefined>();
   return [photo, ...(gallery ?? [])]
     .filter(({ asset }) => asset && !seen.has(asset._ref) && seen.add(asset._ref))

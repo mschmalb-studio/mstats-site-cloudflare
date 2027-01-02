@@ -14,11 +14,17 @@ export const BRAND_QUERY = `*[_type == "brandSettings"][0]{
   fontBody
 }`;
 
+// Produto que pode aparecer: tem foto e endereço, e não está como "Oculto".
+const VISIBLE_PRODUCT = `_type == "product" && status != "hidden" &&
+  defined(slug.current) && defined(mainImage.asset)`;
+
 // O que aparece em mais de um lugar do site (menu, botões):
-// WhatsApp, em "Dados da Empresa", e a chave "Mostrar loja", em "Configurações da Loja".
+// WhatsApp, em "Dados da Empresa", e se a loja está aberta (chave "Mostrar loja"
+// ligada em "Configurações da Loja" e pelo menos um produto visível).
 export const SITE_QUERY = `{
   "phone": *[_type == "companySettings"][0].generalPhone,
-  "store": *[_type == "storeSettings"][0]{ showStore, storeUrl }
+  "storeOpen": *[_type == "storeSettings"][0].showStore == true &&
+    count(*[${VISIBLE_PRODUCT}]) > 0
 }`;
 
 // Menu "Página Inicial" do painel. O vídeo do celular vem do "Banco de Recursos",
@@ -105,4 +111,28 @@ export const FAQ_QUERY = `*[_type == "faq" && defined(question)] | order(orderRa
   _id,
   question,
   "answer": pt::text(answer)
+}`;
+
+// Menus "Configurações da Loja" e "Produtos", na ordem em que foram arrastados.
+// Com a chave "Mostrar loja" desligada, não devolve nada.
+export const STORE_QUERY = `*[_type == "storeSettings" && showStore == true][0]{
+  title,
+  intro,
+  storeUrl,
+  buttonText,
+  shippingInfo,
+  "products": *[${VISIBLE_PRODUCT}] | order(orderRank asc){
+    _id,
+    title,
+    "slug": slug.current,
+    status,
+    description,
+    featured,
+    "photo": mainImage{ asset, crop, hotspot, alt },
+    "gallery": gallery[defined(asset)]{ asset, crop, hotspot, alt },
+    "options": select(
+      hasVariants == true => variants[]{ "key": _key, name, price, buyUrl, soldOut },
+      [{ "key": "unico", "name": null, price, buyUrl, "soldOut": false }]
+    )
+  }
 }`;

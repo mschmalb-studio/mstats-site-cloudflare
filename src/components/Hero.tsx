@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { HeroVideo } from "@/components/HeroVideo";
 import { heroLines, heroMessage, type HomeSettings } from "@/hooks/useHome";
 import { useSite } from "@/hooks/useSite";
-import { storeLink, whatsappUrl } from "@/lib/links";
+import { whatsappUrl } from "@/lib/links";
 
 // O header usa este nome para saber onde a abertura está na página.
 export const HERO_ID = "inicio";
@@ -11,7 +11,6 @@ export const HERO_ID = "inicio";
 export function Hero({ home }: { home: HomeSettings }) {
   const site = useSite();
   const whatsapp = whatsappUrl(site?.phone);
-  const store = storeLink(site);
   const lines = heroLines(home);
   const message = heroMessage(home);
   const longest = Math.max(...lines.map((line) => line.length));
@@ -42,8 +41,8 @@ export function Hero({ home }: { home: HomeSettings }) {
                 {home.ctaPrimaryText?.trim() || "Peça um orçamento"}
               </a>
             )}
-            {store && (
-              <a className="button button-paper" href={store}>
+            {site?.storeOpen && (
+              <a className="button button-paper" href="/loja">
                 {home.ctaSecondaryText?.trim() || "Visite minha loja"}
               </a>
             )}

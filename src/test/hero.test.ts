@@ -1,13 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { heroLines, heroMessage, type HomeSettings } from "@/hooks/useHome";
-import {
-  instagramHandle,
-  mapEmbedUrl,
-  menuItems,
-  phoneLabel,
-  storeLink,
-  whatsappUrl,
-} from "@/lib/links";
+import { instagramHandle, mapEmbedUrl, menuItems, phoneLabel, whatsappUrl } from "@/lib/links";
 
 describe("abertura", () => {
   const home = {
@@ -34,12 +27,11 @@ describe("links", () => {
     expect(whatsappUrl(null)).toBeNull();
   });
 
-  it("só mostra a loja com a chave ligada", () => {
-    const store = { showStore: false, storeUrl: "https://loja.exemplo" };
-    expect(storeLink({ phone: null, store })).toBeNull();
-    expect(menuItems({ phone: null, store }).map((item) => item.label)).not.toContain("Loja");
-    const on = { phone: null, store: { ...store, showStore: true } };
-    expect(menuItems(on).map((item) => item.label)).toContain("Loja");
+  it("só mostra a loja no menu quando ela está aberta no painel", () => {
+    const labels = (storeOpen: boolean) =>
+      menuItems({ phone: null, storeOpen }).map((item) => item.label);
+    expect(labels(false)).not.toContain("Loja");
+    expect(labels(true)).toContain("Loja");
   });
 
   it("monta o mapa a partir do endereço do painel", () => {
