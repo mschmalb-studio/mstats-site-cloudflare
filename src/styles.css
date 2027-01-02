@@ -19,6 +19,7 @@
 /* ---- Ajustes rápidos ---- */
 :root {
   --hero-margin: 0px; /* margem em volta da abertura: 0px = de ponta a ponta */
+  --hero-extra: 0px; /* sobra da abertura além da tela (só em telas de toque) */
   --hero-shade: 86%; /* escuro atrás do nome: menos = vídeo mais claro */
   --grain: 0.09; /* granulado do vídeo e das fotos: 0 = sem granulado */
   --contact-box: 88%; /* papel do bloco de contato: menos = mais transparente */
@@ -30,6 +31,14 @@
 @media (max-width: 760px) {
   :root {
     --side: max(20px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  }
+}
+
+/* No iPhone, a página aparece por trás da barra de endereço, além da medida oficial da
+   tela. A sobra garante que ali continue a abertura, e não o começo da seção seguinte. */
+@media (hover: none) and (pointer: coarse) {
+  :root {
+    --hero-extra: 96px;
   }
 }
 
@@ -50,7 +59,7 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    html {
+    html.is-gliding {
       scroll-behavior: smooth;
     }
   }
@@ -331,7 +340,7 @@ html:has(dialog[open]) {
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: calc(100lvh - 2 * var(--hero-margin));
+  min-height: calc(100lvh + var(--hero-extra) - 2 * var(--hero-margin));
   margin: var(--hero-margin);
   overflow: hidden;
   background: var(--color-primary);
@@ -421,7 +430,7 @@ main {
   min-width: 0;
   /* O vídeo ocupa a tela inteira do celular (lvh), até atrás da barra do navegador;
      nome e botões param antes dela (svh). No computador as duas medidas são iguais. */
-  padding: 0 var(--side) calc(100lvh - 100svh);
+  padding: 0 var(--side) calc(100lvh - 100svh + var(--hero-extra));
 }
 
 .hero-content::before {
@@ -634,7 +643,11 @@ main {
 }
 
 .album-label b {
-  display: block;
+  display: -webkit-box;
+  padding-top: 0.25em; /* espaço para os acentos */
+  overflow: hidden; /* nome comprido: no máximo três linhas */
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
   font-family: var(--font-display);
   font-size: clamp(32px, 3.33vw, 56px);
   font-weight: 400;
@@ -1261,7 +1274,7 @@ main {
   place-content: safe center;
 }
 
-.product-viewer:focus {
+:is(.viewer, .product-viewer):focus {
   outline: none;
 }
 
@@ -1279,7 +1292,13 @@ main {
   display: grid;
   grid-template-columns: min(var(--photo-height) * 0.8, 50vw) minmax(0, 400px);
   gap: 56px;
-  align-items: center;
+}
+
+/* Com pouco texto, ele fica no meio da foto; com muito, a foto acompanha a leitura. */
+.product-photos {
+  position: sticky;
+  top: 0;
+  align-self: start;
 }
 
 .product-photos > img {
@@ -1303,6 +1322,7 @@ main {
 }
 
 .product-info {
+  align-self: center;
   line-height: 1.55;
   white-space: pre-line; /* respeita as quebras de linha do painel */
 }
@@ -1405,6 +1425,7 @@ main {
 
   .product-viewer[open] {
     display: block;
+    align-content: normal;
   }
 
   .product-bar {
@@ -1420,6 +1441,10 @@ main {
   .product-view {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
+  }
+
+  .product-photos {
+    position: static;
   }
 
   .product-photos > img {

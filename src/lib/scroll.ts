@@ -1,5 +1,13 @@
 import { flushSync } from "react-dom";
 
+// Liga a rolagem suave só para o próximo movimento (menu e "ler a bio").
+// No resto do site, entrar e sair de uma página leva direto à posição certa.
+export function scrollSmoothly() {
+  const page = document.documentElement;
+  page.classList.add("is-gliding");
+  window.setTimeout(() => page.classList.remove("is-gliding"), 1500);
+}
+
 // Muda o conteúdo da página sem que o navegador mexa na rolagem por conta própria.
 // (Ele tenta "compensar" a altura que some ou aparece, e a página dá um pulo.)
 export function changeWithoutScrollJump(change: () => void) {
@@ -16,6 +24,7 @@ export function changeWithoutScrollJump(change: () => void) {
 // Rola até o topo de um elemento e só então faz a ação (ex.: recolher um texto).
 // Assim a pessoa vê a página subir, sem o conteúdo sumir no meio do caminho.
 export function scrollToTopOf(element: HTMLElement, done: () => void) {
+  scrollSmoothly();
   element.scrollIntoView({ block: "start" });
   let last = window.scrollY;
   let still = 0;

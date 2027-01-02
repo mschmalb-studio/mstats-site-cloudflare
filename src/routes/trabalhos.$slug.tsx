@@ -48,7 +48,7 @@ function AlbumPage() {
 
   return (
     <main className="inner-page">
-      <PageHead title={album.name} backTo="/#trabalhos" backLabel="Todos os álbuns" />
+      <PageHead title={album.name} backTo="/#trabalhos" />
       {paragraphs(album.text).map((text) => (
         <p key={text} className="inner-text">
           {text}

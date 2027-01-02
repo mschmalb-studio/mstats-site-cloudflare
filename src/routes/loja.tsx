@@ -1,6 +1,6 @@
 // PÁGINA DA LOJA: todos os produtos visíveis no painel.
 // O produto aberto (loja.$slug.tsx) aparece por cima dela.
-import { createFileRoute, notFound, Outlet, useRouter } from "@tanstack/react-router";
+import { createFileRoute, notFound, Outlet } from "@tanstack/react-router";
 import { PageHead } from "@/components/PageHead";
 import { ProductGrid } from "@/components/ProductGrid";
 import { SITE_NAME, SITE_URL } from "@/config/site";
@@ -9,7 +9,8 @@ import { productGroups, storeQueryOptions, useStore } from "@/hooks/useStore";
 
 export const Route = createFileRoute("/loja")({
   loader: async ({ context }) => {
-    const { data } = await context.queryClient.ensureQueryData(storeQueryOptions);
+    const { data, error } = await context.queryClient.ensureQueryData(storeQueryOptions);
+    if (error) throw new Error("Sem conexão com o painel"); // "tente de novo", e não "não existe"
     if (!data?.products.length) throw notFound();
     return data;
   },
@@ -27,7 +28,6 @@ export const Route = createFileRoute("/loja")({
 });
 
 function StorePage() {
-  const router = useRouter();
   const store = useStore();
   if (!store) return null;
   const groups = productGroups(store.products);
@@ -35,18 +35,7 @@ function StorePage() {
 
   return (
     <main className="inner-page">
-      <PageHead
-        title={store.title?.trim() || "Loja"}
-        backTo="/#loja"
-        backLabel="Voltar"
-        onBack={(event) => {
-          // Veio do site: volta para o ponto exato de onde saiu (abertura ou seção Loja).
-          // Veio de um link direto: segue o endereço acima, para a seção Loja.
-          if (!router.history.canGoBack()) return;
-          event.preventDefault();
-          router.history.back();
-        }}
-      />
+      <PageHead title={store.title?.trim() || "Loja"} backTo="/#loja" />
       {paragraphs(store.intro).map((text) => (
         <p key={text} className="inner-text">
           {text}

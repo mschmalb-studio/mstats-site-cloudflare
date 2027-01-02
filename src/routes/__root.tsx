@@ -39,6 +39,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           name: "theme-color",
           content: matches.at(-1)?.pathname === "/" ? brand.colorPrimary : brand.colorSecondary,
         },
+        // Impede o iPhone de transformar CEP e datas em links de telefone por conta própria.
+        { name: "format-detection", content: "telephone=no, date=no, email=no, address=no" },
         // Pede aos buscadores para não mostrarem o site durante a construção.
         ...(SITE_PUBLISHED ? [] : [{ name: "robots", content: "noindex, nofollow" }]),
       ],

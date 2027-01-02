@@ -8,8 +8,12 @@ export function ProductOptions({ product, buttonText }: Props) {
   if (product.status === "comingSoon") return <p className="product-soon">Em breve</p>;
   const allSoldOut = product.status === "soldOut";
   // Produto sem variações e esgotado: só o aviso, sem preço.
-  const options = product.options?.length ? product.options : [];
+  // Opção sem nome, preço e link não tem o que mostrar.
+  const options = (product.options ?? []).filter(
+    ({ name, price, buyUrl }) => name || typeof price === "number" || buyUrl,
+  );
   if (isSoldOut(product) && options.length < 2) return <SoldOut />;
+  if (!options.length) return null;
 
   return (
     <ul className="product-options">

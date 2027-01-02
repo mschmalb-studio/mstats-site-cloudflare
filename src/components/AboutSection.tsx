@@ -3,7 +3,7 @@ import { useCallback, useRef, useState } from "react";
 import { paragraphs, useAbout } from "@/hooks/useAbout";
 import { useCloseWhenGone } from "@/hooks/useCloseWhenGone";
 import { photoSrcSet, photoUrl } from "@/lib/image";
-import { changeWithoutScrollJump, scrollToTopOf } from "@/lib/scroll";
+import { changeWithoutScrollJump, scrollSmoothly, scrollToTopOf } from "@/lib/scroll";
 
 export function AboutSection() {
   const about = useAbout();
@@ -21,6 +21,7 @@ export function AboutSection() {
     changeWithoutScrollJump(() => setOpen(true));
     const isPhone = window.matchMedia("(max-width: 760px)").matches;
     fullBio.current?.focus({ preventScroll: true });
+    scrollSmoothly();
     (isPhone ? fullBio : section).current?.scrollIntoView({ block: "start" });
   };
 

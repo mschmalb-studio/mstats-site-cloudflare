@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { HERO_ID } from "@/components/Hero";
 import { menuItems, whatsappUrl } from "@/lib/links";
 import { useSite } from "@/hooks/useSite";
+import { scrollSmoothly } from "@/lib/scroll";
 
 export function Header({ icon }: { icon: string | null }) {
   // Só muda quando a página nova já está na tela: é nela que o nome da abertura é procurado.
@@ -18,17 +19,20 @@ export function Header({ icon }: { icon: string | null }) {
   const menu = useRef<HTMLDialogElement>(null);
   const [onPaper, setOnPaper] = useState(false);
 
+  // A cada rolagem, compara a posição do nome com a linha de baixo do header.
   useEffect(() => {
-    const name = document.querySelector(`#${HERO_ID} h1`);
-    if (!name || !header.current) return setOnPaper(true); // página sem abertura
-    const limit = header.current.offsetHeight + 1;
-    const observer = new IntersectionObserver(
-      ([entry]) => setOnPaper(!!entry && entry.boundingClientRect.top < limit),
-      // Avisa quando o topo do nome cruza a linha de baixo do header.
-      { rootMargin: `-${limit}px 0px 100% 0px`, threshold: [0, 1] },
-    );
-    observer.observe(name);
-    return () => observer.disconnect();
+    const update = () => {
+      const name = document.querySelector(`#${HERO_ID} h1`); // não existe nas páginas internas
+      const limit = header.current?.offsetHeight ?? 0;
+      setOnPaper(!name || name.getBoundingClientRect().top <= limit);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, [pathname]);
 
   // No celular, a barra do navegador acompanha a cor do header.
@@ -42,7 +46,11 @@ export function Header({ icon }: { icon: string | null }) {
   const close = () => menu.current?.close();
 
   return (
-    <header ref={header} className={onPaper ? "header is-on-paper" : "header"}>
+    <header
+      ref={header}
+      className={onPaper ? "header is-on-paper" : "header"}
+      onClick={scrollSmoothly}
+    >
       <a className="header-brand" href="/#inicio" aria-label="Voltar ao início">
         {icon && <img src={`${icon}?w=132&auto=format`} alt="" width={44} height={44} />}
       </a>

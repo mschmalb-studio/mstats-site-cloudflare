@@ -12,7 +12,8 @@ import { fullPhotoSrcSet, fullPhotoUrl } from "@/lib/image";
 
 export const Route = createFileRoute("/loja/$slug")({
   loader: async ({ context, params }) => {
-    const { data } = await context.queryClient.ensureQueryData(storeQueryOptions);
+    const { data, error } = await context.queryClient.ensureQueryData(storeQueryOptions);
+    if (error) throw new Error("Sem conexão com o painel"); // "tente de novo", e não "não existe"
     const product = data?.products.find(({ slug }) => slug === params.slug);
     if (!product) throw notFound();
     return product;

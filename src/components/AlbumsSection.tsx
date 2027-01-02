@@ -1,4 +1,5 @@
 // TRABALHOS: capas dos álbuns, cada uma com o seu nome.
+import { Link } from "@tanstack/react-router";
 import { type AlbumCover, useAlbums } from "@/hooks/useAlbums";
 import { photoSrcSet, photoUrl } from "@/lib/image";
 
@@ -26,7 +27,7 @@ function AlbumCard({ album }: { album: AlbumCover }) {
   const photo = album.cover?.asset ? album.cover : album.firstPhoto;
 
   return (
-    <a className="album" href={`/trabalhos/${album.slug}`}>
+    <Link className="album" to="/trabalhos/$slug" params={{ slug: album.slug }}>
       {photo?.asset && (
         <img
           src={photoUrl(photo, 4 / 5, 720)}
@@ -39,7 +40,7 @@ function AlbumCard({ album }: { album: AlbumCover }) {
       <span className="album-label">
         <b>{album.name}</b>
       </span>
-    </a>
+    </Link>
   );
 }
 

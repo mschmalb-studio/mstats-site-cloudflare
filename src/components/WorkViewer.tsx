@@ -27,6 +27,7 @@ export function WorkViewer({ works, slug, onChange, onClose }: Props) {
   useLayoutEffect(() => {
     const element = dialog.current;
     element?.showModal();
+    element?.focus(); // o teclado começa na janela, sem contorno em volta do X
     return () => element?.close();
   }, []);
 
@@ -57,6 +58,7 @@ export function WorkViewer({ works, slug, onChange, onClose }: Props) {
     <dialog
       ref={dialog}
       className="viewer"
+      tabIndex={-1}
       aria-label={work.title}
       onCancel={(event) => {
         event.preventDefault(); // Esc: quem fecha é o endereço da página
