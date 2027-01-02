@@ -128,7 +128,7 @@ export const STORE_QUERY = `*[_type == "storeSettings" && showStore == true][0]{
     title,
     "slug": slug.current,
     status,
-    "category": productType,
+    "category": category->{ title, "rank": orderRank },
     description,
     featured,
     "photo": mainImage{ asset, crop, hotspot, alt },

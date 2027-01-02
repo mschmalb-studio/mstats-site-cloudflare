@@ -41,11 +41,13 @@ describe("loja", () => {
     );
   });
 
-  it("agrupa por categoria na ordem do painel, com os sem categoria no fim", () => {
-    const list = [null, "Stickers", "Prints", "Stickers"].map((category) => product({ category }));
+  it("agrupa na ordem das categorias do painel, com os sem categoria no fim", () => {
+    const stickers = { title: "Stickers", rank: "0|b" };
+    const prints = { title: "Prints", rank: "0|a" };
+    const list = [null, stickers, prints, stickers].map((category) => product({ category }));
     expect(productGroups(list).map(({ name, items }) => [name, items.length])).toEqual([
-      ["Stickers", 2],
       ["Prints", 1],
+      ["Stickers", 2],
       ["Outros", 1],
     ]);
     expect(productGroups([product({ category: null })])).toHaveLength(1);

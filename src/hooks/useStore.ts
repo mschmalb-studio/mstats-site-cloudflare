@@ -17,7 +17,7 @@ export type Product = {
   title: string;
   slug: string;
   status: "available" | "soldOut" | "comingSoon";
-  category: string | null;
+  category: { title: string | null; rank: string | null } | null;
   description: string | null;
   featured: boolean | null;
   photo: SanityPhoto;
@@ -51,19 +51,23 @@ export function sampleProducts(products: Product[]) {
   return (featured.length ? featured : products).slice(0, SAMPLE_SIZE);
 }
 
-// Grupos da página da loja, na ordem em que as categorias aparecem na lista do painel.
+// Grupos da página da loja, na ordem em que as categorias foram arrastadas no painel.
 // Produto sem categoria vai para "Outros", sempre no fim.
-const NO_CATEGORY = "Outros";
-
 export function productGroups(products: Product[]) {
-  const groups = new Map<string, Product[]>();
+  const groups = new Map<string, { name: string; rank: string; items: Product[] }>();
   for (const product of products) {
-    const name = product.category?.trim() || NO_CATEGORY;
-    groups.set(name, [...(groups.get(name) ?? []), product]);
+    const title = product.category?.title?.trim();
+    const name = title || "Outros";
+    // "~" vem depois de qualquer letra ou número: deixa o grupo por último.
+    const group = groups.get(name) ?? {
+      name,
+      rank: (title && product.category?.rank) || "~",
+      items: [],
+    };
+    group.items.push(product);
+    groups.set(name, group);
   }
-  return [...groups]
-    .map(([name, items]) => ({ name, items }))
-    .sort((a, b) => Number(a.name === NO_CATEGORY) - Number(b.name === NO_CATEGORY));
+  return [...groups.values()].sort((a, b) => (a.rank < b.rank ? -1 : a.rank > b.rank ? 1 : 0));
 }
 
 // Esgotado: marcado no painel ou com todas as variações esgotadas.
