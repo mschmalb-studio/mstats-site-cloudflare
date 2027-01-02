@@ -3,6 +3,8 @@ import { BRAND_DEFAULTS, brandCssText, googleFontsUrl, resolveBrand } from "@/li
 
 const empty = {
   favicon: null,
+  iconLight: null,
+  logoLight: null,
   icon: null,
   colorPrimary: null,
   colorSecondary: null,
