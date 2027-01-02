@@ -1,12 +1,10 @@
-// RODAPÉ: logo, dados de contato e a caveira grande ao fundo. Aparece em todas as páginas.
+// RODAPÉ: nome, dados de contato e a caveira grande ao fundo. Aparece em todas as páginas.
 import type { ReactNode } from "react";
 import { useSite } from "@/hooks/useSite";
 import { useStudio } from "@/hooks/useStudio";
 import { instagramHandle, phoneLabel, whatsappUrl } from "@/lib/links";
 
-type Props = { logo: string | null; icon: string | null };
-
-export function Footer({ logo, icon }: Props) {
+export function Footer({ icon }: { icon: string | null }) {
   const studio = useStudio();
   const phone = useSite()?.phone;
   const whatsapp = whatsappUrl(phone);
@@ -16,13 +14,13 @@ export function Footer({ logo, icon }: Props) {
       {icon && (
         <img className="footer-skull" src={`${icon}?w=1200&auto=format`} alt="" loading="lazy" />
       )}
-      {logo && (
-        <img
-          className="footer-logo"
-          src={`${logo}?w=720&auto=format`}
-          alt={studio?.name ?? ""}
-          loading="lazy"
-        />
+      {studio?.name && (
+        <p className="footer-name">
+          {/* Uma palavra por linha, como na abertura. */}
+          {studio.name.split(/\s+/).map((word) => (
+            <span key={word}>{word} </span>
+          ))}
+        </p>
       )}
       <dl className="footer-info">
         {studio?.address && (

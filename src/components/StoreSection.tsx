@@ -12,7 +12,7 @@ export function StoreSection() {
       <h2 className="section-title">{store.title?.trim() || "Loja"}</h2>
       <ProductGrid products={sampleProducts(store.products)} />
       <a className="button button-accent" href="/loja">
-        Ver a loja toda
+        Veja a loja completa
       </a>
     </section>
   );

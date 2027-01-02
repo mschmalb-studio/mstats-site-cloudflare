@@ -320,11 +320,21 @@ html:has(dialog[open]) {
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: calc(100svh - 2 * var(--hero-margin));
+  min-height: calc(100lvh - 2 * var(--hero-margin));
   margin: var(--hero-margin);
   overflow: hidden;
   background: var(--color-primary);
   color: var(--color-secondary);
+}
+
+/* Enquanto a abertura está na tela, o fundo da página fica escuro: no celular, é ele que
+   aparece atrás das barras do navegador. As seções continuam sobre o papel. */
+body:has(.hero):has(.header:not(.is-on-paper)) {
+  background: var(--color-primary);
+}
+
+main {
+  background: var(--color-secondary);
 }
 
 /* "isolate" mantém o granulado e o escuro atrás do nome e dos botões. */
@@ -381,7 +391,9 @@ html:has(dialog[open]) {
   flex-direction: column;
   align-self: stretch;
   min-width: 0;
-  padding-inline: var(--side);
+  /* O vídeo ocupa a tela inteira do celular (lvh), até atrás da barra do navegador;
+     nome e botões param antes dela (svh). No computador as duas medidas são iguais. */
+  padding: 0 var(--side) calc(100lvh - 100svh);
 }
 
 .hero-content::before {
@@ -774,11 +786,11 @@ html:has(dialog[open]) {
   gap: 16px 24px;
 }
 
-.viewer button {
+:is(.viewer, .product-viewer) button {
   cursor: pointer;
 }
 
-.viewer :focus-visible {
+:is(.viewer, .product-viewer) :focus-visible {
   outline-color: var(--color-secondary);
 }
 
@@ -792,7 +804,7 @@ html:has(dialog[open]) {
   margin-right: -8px;
 }
 
-.viewer svg {
+:is(.viewer, .product-viewer) svg {
   width: 28px;
   height: 28px;
   fill: none;
@@ -1114,9 +1126,35 @@ html:has(dialog[open]) {
   padding: 1px;
 }
 
-.inner-page > .products,
-.product-group {
+/* Duas categorias lado a lado, cada uma com duas colunas de produtos.
+   A que sobra sozinha na linha usa a largura toda. */
+.product-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px 40px;
   margin-top: 56px;
+}
+
+.product-group .products {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.product-group:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1101px) {
+  .product-group:last-child:nth-child(odd) .products {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .product-groups {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    margin-top: 32px;
+  }
 }
 
 .product-group h2 {
@@ -1176,27 +1214,58 @@ html:has(dialog[open]) {
   font-weight: 600;
 }
 
-/* Página do produto */
-.product h1 {
-  font-size: clamp(36px, 4.4vw, 72px);
+/* Produto aberto: por cima da loja, com fundo escuro. Foto de um lado, compra do outro. */
+.product-viewer {
+  --photo-height: min(100dvh - 220px, 760px);
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 72px var(--side);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-primary);
+  color: var(--color-secondary);
 }
 
-.product-columns {
+.product-viewer[open] {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  place-content: safe center;
+}
+
+.product-viewer .viewer-close {
+  position: fixed;
+  grid-area: auto;
+  top: 12px;
+  right: calc(var(--side) - 8px);
+  margin: 0;
+}
+
+.product-view {
+  display: grid;
+  grid-template-columns: min(var(--photo-height) * 0.8, 50vw) minmax(0, 400px);
   gap: 56px;
-  margin-top: 40px;
+  align-items: center;
 }
 
 .product-photos > img {
   width: 100%;
-  max-height: calc(100svh - var(--header-height) - 48px);
+  max-height: var(--photo-height);
   object-fit: contain;
-  object-position: left top;
 }
 
 .product-photos .thumbs {
+  justify-content: safe center;
   margin-top: 12px;
+}
+
+.product-title {
+  margin-bottom: 24px;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 3.6vw, 60px);
+  line-height: 1.14;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
 .product-info {
@@ -1215,7 +1284,7 @@ html:has(dialog[open]) {
 
 .product-options {
   margin-bottom: 32px;
-  border-top: 1px solid var(--color-primary);
+  border-top: 1px solid currentColor;
 }
 
 .product-options li {
@@ -1226,7 +1295,7 @@ html:has(dialog[open]) {
   gap: 12px 24px;
   min-height: 84px;
   padding-block: 16px;
-  border-bottom: 1px solid var(--color-primary);
+  border-bottom: 1px solid currentColor;
 }
 
 .product-options li > span:first-child {
@@ -1238,10 +1307,12 @@ html:has(dialog[open]) {
   font-weight: 600;
 }
 
+/* No fundo escuro, o aviso fica claro e só a caveira é vermelha. */
 .product-info .sold-out {
   display: flex;
   align-items: center;
   gap: 12px;
+  color: inherit;
 }
 
 .product-info > .sold-out {
@@ -1252,13 +1323,14 @@ html:has(dialog[open]) {
 .shipping {
   max-width: 640px;
   margin-top: 56px;
+  font-size: 15px;
   line-height: 1.55;
   white-space: pre-line;
 }
 
-.shipping h2 {
+.shipping :is(h2, h3) {
   margin-bottom: 8px;
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 600;
 }
 
@@ -1279,14 +1351,6 @@ html:has(dialog[open]) {
     display: block;
   }
 
-  .inner-page > .products {
-    margin-top: 32px;
-  }
-
-  .product-group {
-    margin-top: 40px;
-  }
-
   .product-card .stamp {
     top: 10px;
     right: 10px;
@@ -1297,19 +1361,44 @@ html:has(dialog[open]) {
   .product-label {
     padding: 12px;
   }
+}
 
-  .product-columns {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-    margin-top: 20px;
+/* No celular: foto de ponta a ponta, o resto embaixo e o X sempre à vista. */
+@media (max-width: 760px) {
+  .product-viewer {
+    padding: 0 0 40px;
   }
 
-  /* De ponta a ponta, como as outras fotos no celular */
+  .product-viewer[open] {
+    display: block;
+  }
+
+  .product-viewer .viewer-close {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    width: 100%;
+    height: 56px;
+    padding-right: 12px;
+    justify-items: end;
+    background: var(--color-primary);
+  }
+
+  .product-view {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
   .product-photos > img {
-    width: calc(100% + 2 * var(--side));
-    max-width: none;
-    margin-inline: calc(-1 * var(--side));
-    object-position: center;
+    max-height: 68dvh;
+  }
+
+  .product-photos .thumbs {
+    margin-inline: calc(var(--side) - 4px);
+  }
+
+  .product-info {
+    padding-inline: var(--side);
   }
 }
 
@@ -1466,8 +1555,12 @@ html:has(dialog[open]) {
 }
 
 .faq-end {
-  padding-top: 24px;
-  font-size: 17px;
+  padding-top: 20px;
+  font-size: 15px;
+}
+
+.faq-end .text-button {
+  font-size: inherit;
 }
 
 .faq-answer p + p {
@@ -1517,11 +1610,17 @@ html:has(dialog[open]) {
   pointer-events: none;
 }
 
-/* O arquivo do logo tem uma sobra transparente em volta; as margens negativas compensam. */
-.footer-logo {
+/* O nome, com a mesma letra e as mesmas linhas da abertura */
+.footer-name {
   position: relative;
-  width: 320px;
-  margin: -32px 0 -32px -12px;
+  font-family: var(--font-display);
+  font-size: clamp(48px, 4.4vw, 80px);
+  line-height: 1.14;
+  text-transform: uppercase;
+}
+
+.footer-name span {
+  display: block;
 }
 
 .footer-info {
@@ -1569,10 +1668,6 @@ html:has(dialog[open]) {
     right: -150px;
     width: 470px;
     opacity: 0.15;
-  }
-
-  .footer-logo {
-    width: 280px;
   }
 
   .footer-info {

@@ -1,13 +1,16 @@
 // HEADER: por cima da abertura fica transparente, só com o menu.
 // Quando o nome da abertura encosta nele, ganha fundo, linha e a caveira.
-import { useLocation } from "@tanstack/react-router";
+import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { HERO_ID } from "@/components/Hero";
 import { menuItems, whatsappUrl } from "@/lib/links";
 import { useSite } from "@/hooks/useSite";
 
 export function Header({ icon }: { icon: string | null }) {
-  const { pathname } = useLocation();
+  // Só muda quando a página nova já está na tela: é nela que o nome da abertura é procurado.
+  const pathname = useRouterState({
+    select: (state) => (state.resolvedLocation ?? state.location).pathname,
+  });
   const site = useSite();
   const items = menuItems(site);
   const whatsapp = whatsappUrl(site?.phone);
@@ -27,6 +30,14 @@ export function Header({ icon }: { icon: string | null }) {
     observer.observe(name);
     return () => observer.disconnect();
   }, [pathname]);
+
+  // No celular, a barra do navegador acompanha a cor do header.
+  useEffect(() => {
+    const color = onPaper ? "--color-secondary" : "--color-primary";
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue(color));
+  }, [onPaper, pathname]);
 
   const close = () => menu.current?.close();
 

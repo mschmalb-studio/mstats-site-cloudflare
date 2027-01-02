@@ -21,7 +21,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ]);
     return brand;
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, matches }) => {
     const brand = resolveBrand(loaderData?.data ?? null);
     const fontUrl = googleFontsUrl([
       DISPLAY_FONT,
@@ -33,7 +33,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        { name: "theme-color", content: brand.colorSecondary },
+        // Cor da barra do navegador no celular: escura sobre a abertura, papel no resto.
+        // (Depois de carregada a página, quem cuida dela é o Header.)
+        {
+          name: "theme-color",
+          content: matches.at(-1)?.pathname === "/" ? brand.colorPrimary : brand.colorSecondary,
+        },
         // Pede aos buscadores para não mostrarem o site durante a construção.
         ...(SITE_PUBLISHED ? [] : [{ name: "robots", content: "noindex, nofollow" }]),
       ],
@@ -82,13 +87,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const { icon, iconLight, logoLight } = resolveBrand(Route.useLoaderData()?.data ?? null);
+  const { icon, iconLight } = resolveBrand(Route.useLoaderData()?.data ?? null);
   return (
     <QueryClientProvider client={queryClient}>
       <Header icon={icon} />
       {/* O <Outlet /> é o lugar onde cada página aparece. */}
       <Outlet />
-      <Footer logo={logoLight} icon={iconLight} />
+      <Footer icon={iconLight} />
     </QueryClientProvider>
   );
 }

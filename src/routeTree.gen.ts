@@ -10,7 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as LojaIndexRouteImport } from './routes/loja.index'
+import { Route as LojaRouteImport } from './routes/loja'
 import { Route as LojaSlugRouteImport } from './routes/loja.$slug'
 import { Route as TrabalhosSlugRouteImport } from './routes/trabalhos.$slug'
 
@@ -19,15 +19,15 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LojaIndexRoute = LojaIndexRouteImport.update({
-  id: '/loja/',
-  path: '/loja/',
+const LojaRoute = LojaRouteImport.update({
+  id: '/loja',
+  path: '/loja',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LojaSlugRoute = LojaSlugRouteImport.update({
-  id: '/loja/$slug',
-  path: '/loja/$slug',
-  getParentRoute: () => rootRouteImport,
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => LojaRoute,
 } as any)
 const TrabalhosSlugRoute = TrabalhosSlugRouteImport.update({
   id: '/trabalhos/$slug',
@@ -37,36 +37,35 @@ const TrabalhosSlugRoute = TrabalhosSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/loja': typeof LojaRouteWithChildren
   '/loja/$slug': typeof LojaSlugRoute
   '/trabalhos/$slug': typeof TrabalhosSlugRoute
-  '/loja/': typeof LojaIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/loja': typeof LojaRouteWithChildren
   '/loja/$slug': typeof LojaSlugRoute
   '/trabalhos/$slug': typeof TrabalhosSlugRoute
-  '/loja': typeof LojaIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/loja': typeof LojaRouteWithChildren
   '/loja/$slug': typeof LojaSlugRoute
   '/trabalhos/$slug': typeof TrabalhosSlugRoute
-  '/loja/': typeof LojaIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/loja/$slug' | '/trabalhos/$slug' | '/loja/'
+  fullPaths: '/' | '/loja' | '/loja/$slug' | '/trabalhos/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/loja/$slug' | '/trabalhos/$slug' | '/loja'
-  id: '__root__' | '/' | '/loja/$slug' | '/trabalhos/$slug' | '/loja/'
+  to: '/' | '/loja' | '/loja/$slug' | '/trabalhos/$slug'
+  id: '__root__' | '/' | '/loja' | '/loja/$slug' | '/trabalhos/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  LojaSlugRoute: typeof LojaSlugRoute
+  LojaRoute: typeof LojaRouteWithChildren
   TrabalhosSlugRoute: typeof TrabalhosSlugRoute
-  LojaIndexRoute: typeof LojaIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -78,19 +77,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/loja/': {
-      id: '/loja/'
+    '/loja': {
+      id: '/loja'
       path: '/loja'
-      fullPath: '/loja/'
-      preLoaderRoute: typeof LojaIndexRouteImport
+      fullPath: '/loja'
+      preLoaderRoute: typeof LojaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/loja/$slug': {
       id: '/loja/$slug'
-      path: '/loja/$slug'
+      path: '/$slug'
       fullPath: '/loja/$slug'
       preLoaderRoute: typeof LojaSlugRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof LojaRoute
     }
     '/trabalhos/$slug': {
       id: '/trabalhos/$slug'
@@ -102,11 +101,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface LojaRouteChildren {
+  LojaSlugRoute: typeof LojaSlugRoute
+}
+
+const LojaRouteChildren: LojaRouteChildren = {
+  LojaSlugRoute: LojaSlugRoute,
+}
+
+const LojaRouteWithChildren = LojaRoute._addFileChildren(LojaRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  LojaSlugRoute: LojaSlugRoute,
+  LojaRoute: LojaRouteWithChildren,
   TrabalhosSlugRoute: TrabalhosSlugRoute,
-  LojaIndexRoute: LojaIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

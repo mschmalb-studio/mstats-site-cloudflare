@@ -5,7 +5,6 @@ export const BRAND_QUERY = `*[_type == "brandSettings"][0]{
   "favicon": favicon.asset->url,
   "icon": iconMain.asset->url,
   "iconLight": iconSecondary.asset->url,
-  "logoLight": logoSecondary.asset->url,
   "colorPrimary": colorPrimary.hex,
   "colorSecondary": colorSecondary.hex,
   "colorAccent": colorAccent.hex,
